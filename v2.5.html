@@ -1,0 +1,2862 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>贾人 · 对话</title>
+  <style>
+    :root {
+      --ink: #151d18;
+      --ink-2: #203027;
+      --paper: #f6f0e3;
+      --paper-2: #fffaf0;
+      --paper-3: #efe7d7;
+      --line: #ded3bf;
+      --text: #2d2a24;
+      --muted: #8b806d;
+      --accent: #a63d2f;
+      --accent-2: #b54838;
+      --gold: #b08b55;
+      --cream: #f4ecdc;
+      --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--ink);
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow: hidden;
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 70% at 12% 15%, rgba(176, 139, 85, 0.16), transparent 62%),
+        radial-gradient(ellipse 55% 65% at 92% 80%, rgba(166, 61, 47, 0.14), transparent 65%),
+        radial-gradient(ellipse 70% 80% at 50% 50%, rgba(40, 63, 49, 0.22), transparent 70%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5, 8, 6, 0.28), transparent 22%, transparent 72%, rgba(5, 8, 6, 0.45));
+      z-index: 0;
+    }
+
+    .watermark {
+      position: fixed;
+      left: -22px;
+      bottom: -64px;
+      z-index: 0;
+      font-family: var(--serif);
+      font-size: clamp(180px, 24vw, 360px);
+      line-height: 0.82;
+      color: rgba(246, 240, 227, 0.026);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.06em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 32px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      gap: clamp(36px, 6vw, 88px);
+      align-items: center;
+    }
+
+    /* ---------- Left editorial panel ---------- */
+
+    .intro {
+      position: relative;
+      max-width: 540px;
+      padding: 10px 0 10px 6px;
+      opacity: 0;
+      animation: introIn 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro::before {
+      content: "境界";
+      position: absolute;
+      top: -72px;
+      left: -56px;
+      z-index: -1;
+      font-family: var(--serif);
+      font-size: clamp(150px, 18vw, 230px);
+      line-height: 1;
+      color: rgba(246, 240, 227, 0.035);
+      letter-spacing: -0.06em;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      color: #c7b38f;
+      text-transform: uppercase;
+    }
+
+    .eyebrow .rule {
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .display {
+      margin: 26px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(72px, 8.2vw, 108px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #f1e7d4;
+      text-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .display .period {
+      color: var(--accent-2);
+      text-shadow: 0 0 24px rgba(166, 61, 47, 0.28);
+    }
+
+    .lede {
+      margin: 0 0 34px;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2vw, 23px);
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      color: #c9c0ae;
+    }
+
+    .quote-card {
+      position: relative;
+      max-width: 398px;
+      margin: 0;
+      padding: 24px 26px 20px 35px;
+      border: 1px solid rgba(224, 208, 180, 0.16);
+      border-left: 2px solid var(--accent);
+      border-radius: 2px 12px 12px 2px;
+      background: linear-gradient(145deg, rgba(246, 240, 227, 0.072), rgba(246, 240, 227, 0.022));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    .quote-card::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      width: 22px;
+      height: 22px;
+      border-right: 1px solid rgba(176, 139, 85, 0.25);
+      border-bottom: 1px solid rgba(176, 139, 85, 0.25);
+    }
+
+    .quote-mark {
+      position: absolute;
+      left: 10px;
+      top: 2px;
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1;
+      color: rgba(176, 139, 85, 0.4);
+    }
+
+    .quote-card blockquote {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.72;
+      letter-spacing: 0.03em;
+      color: #ece1ce;
+    }
+
+    .quote-card figcaption {
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      color: #8d8270;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: clamp(22px, 4vw, 42px);
+      margin-top: 32px;
+    }
+
+    .meta-k {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      color: #7f7564;
+    }
+
+    .meta-v {
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1;
+      color: #d8cbb5;
+    }
+
+    /* ---------- Chat window ---------- */
+
+    .window {
+      position: relative;
+      width: 100%;
+      height: min(744px, calc(100dvh - 64px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      background: var(--paper);
+      box-shadow:
+        0 52px 120px rgba(0, 0, 0, 0.55),
+        0 8px 24px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      animation: windowIn 0.72s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .window::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 6;
+      background: linear-gradient(90deg, transparent, var(--accent) 16%, #d8b57d 50%, transparent 88%);
+    }
+
+    .window.minimized {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 17px 15px 14px 18px;
+      background: linear-gradient(180deg, #203129, #1b2a23);
+      color: var(--cream);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      position: relative;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(216, 181, 125, 0.58);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 24%, #47634f, #22342a 66%);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1;
+      color: #f3e7d0;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(216, 181, 125, 0.15);
+      border-radius: 50%;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid #1d2c24;
+      border-radius: 50%;
+      background: #7fbf8a;
+      box-shadow: 0 0 0 1px rgba(127, 191, 138, 0.2);
+    }
+
+    .brand h2 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 9.5px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: #9eac9f;
+      transition: color 0.2s ease;
+    }
+
+    .brand p.busy { color: #d8b57d; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .actions button {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #9eac9f;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .actions button:hover {
+      background: rgba(255, 255, 255, 0.075);
+      color: #f1e7d4;
+    }
+
+    .actions button:focus-visible {
+      outline: 1px solid rgba(216, 181, 125, 0.75);
+      outline-offset: 1px;
+    }
+
+    .actions button.armed {
+      color: #ffd9d0;
+      background: rgba(166, 61, 47, 0.32);
+    }
+
+    .actions svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .context-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-3);
+      color: var(--muted);
+      font-size: 8.5px;
+      line-height: 1;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      flex: 0 0 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(166, 61, 47, 0.1);
+    }
+
+    .context-strip .sep { color: #c4b7a1; }
+
+    /* ---------- Mental state / essay switch ---------- */
+
+    .state-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px 7px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #f0e6d5;
+    }
+
+    .mental {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .mental-k {
+      color: #9c8b72;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .mental-value {
+      color: #5d503d;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mental-value[data-tone="cold"] { color: #8b4a3e; }
+    .mental-value[data-tone="hurt"] { color: #a45f43; }
+    .mental-value[data-tone="warm"] { color: #6d7c4d; }
+
+    .mental-meter {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mental-meter i {
+      display: block;
+      width: 9px;
+      height: 3px;
+      border-radius: 2px;
+      background: #d8c8b0;
+    }
+
+    .mental-meter i.on { background: #a67545; }
+    .mental-meter[data-tone="cold"] i.on { background: #8b4a3e; }
+    .mental-meter[data-tone="hurt"] i.on { background: #b06a4a; }
+    .mental-meter[data-tone="warm"] i.on { background: #7f8f5e; }
+
+    .essay-switch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #7c6d56;
+      font-family: var(--sans);
+      font-size: 9px;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .essay-switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .switch-track {
+      position: relative;
+      display: inline-block;
+      width: 30px;
+      height: 16px;
+      border-radius: 99px;
+      background: #d8c8b0;
+      transition: background 0.18s ease;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: 0 1px 3px rgba(80, 60, 30, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .essay-switch input:checked + .switch-track { background: #8b4a3e; }
+    .essay-switch input:checked + .switch-track .switch-thumb { transform: translateX(14px); }
+    .essay-switch input:focus-visible + .switch-track { outline: 2px solid #b08b55; outline-offset: 2px; }
+    .essay-switch.is-on { color: #5d3e32; }
+
+    @media (max-width: 520px) {
+      .state-strip { flex-wrap: wrap; gap: 5px; padding: 7px 12px; }
+      .mental-meter i { width: 7px; }
+    }
+
+    /* ---------- Messages ---------- */
+
+    .chat-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 16px 8px;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(176, 139, 85, 0.085), transparent 36%),
+        linear-gradient(180deg, #f8f2e6 0%, #f4eddf 100%);
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background: rgba(139, 128, 109, 0.22);
+    }
+
+    .date-divider {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 16px;
+    }
+
+    .date-divider span {
+      padding: 5px 10px;
+      border: 1px solid rgba(222, 211, 191, 0.7);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.55);
+      color: #9a8f7d;
+      font-size: 8.5px;
+      line-height: 1;
+      letter-spacing: 0.12em;
+    }
+
+    .message {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+      animation: bubbleIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .message.jia { justify-content: flex-start; }
+    .message.user { justify-content: flex-end; }
+
+    .msg-avatar {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+      border: 1px solid rgba(176, 139, 85, 0.42);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3b5444, #223329);
+      color: #eadfc9;
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .avatar-spacer {
+      width: 27px;
+      flex: 0 0 27px;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 10px 13px;
+      border: 1px solid #e4d9c4;
+      border-radius: 5px 15px 15px 15px;
+      background: var(--paper-2);
+      box-shadow: 0 2px 0 rgba(79, 63, 39, 0.03);
+      color: #302c25;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      line-height: 1.72;
+      letter-spacing: 0.01em;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+
+    .bubble.long {
+      max-width: 86%;
+      padding: 13px 15px;
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .message.user .bubble {
+      border-color: #294135;
+      border-radius: 15px 5px 15px 15px;
+      background: linear-gradient(145deg, #294135, #20332a);
+      box-shadow: 0 4px 10px rgba(31, 50, 41, 0.14);
+      color: #f4ecdc;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+
+    .emoji-token {
+      display: inline-block;
+      margin: 0 1px;
+      padding: 2px 3px;
+      border: 1px solid #e3cbb7;
+      border-radius: 4px;
+      background: #f3e4d7;
+      color: #9a5b43;
+      font-family: var(--sans);
+      font-size: 9px;
+      line-height: 1;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
+
+    .message.system {
+      justify-content: center;
+      margin: 12px 0 15px;
+    }
+
+    .system-card {
+      max-width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #e6c8bf;
+      border-radius: 12px;
+      background: #f7e9e4;
+      color: #6e3a30;
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    .system-card strong {
+      display: block;
+      margin-bottom: 3px;
+      font-family: var(--serif);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- Typing ---------- */
+
+    .typing {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 0 16px 9px;
+      background: #f4eddf;
+    }
+
+    .typing-bubble {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 14px;
+      border: 1px solid #e4d9c4;
+      border-radius: 5px 15px 15px 15px;
+      background: var(--paper-2);
+    }
+
+    .typing-bubble i {
+      width: 4px;
+      height: 4px;
+      display: block;
+      border-radius: 50%;
+      background: #9b8e78;
+      animation: dotPulse 1.2s infinite ease-in-out;
+    }
+
+    .typing-bubble i:nth-child(2) { animation-delay: 0.16s; }
+    .typing-bubble i:nth-child(3) { animation-delay: 0.32s; }
+
+    /* ---------- Quick prompts ---------- */
+
+    .quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 16px 5px;
+      background: #f4eddf;
+    }
+
+    .quick::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border: 1px solid #d9cbb5;
+      border-radius: 99px;
+      background: rgba(255, 250, 240, 0.78);
+      color: #6f6452;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      border-color: #b99d73;
+      background: #fffaf0;
+      color: #3d372d;
+    }
+
+    .chip:focus-visible {
+      outline: 1px solid #b08b55;
+      outline-offset: 1px;
+    }
+
+    .chip:disabled {
+      opacity: 0.5;
+      cursor: default;
+      transform: none;
+    }
+
+    /* ---------- Composer ---------- */
+
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      padding: 7px 14px 4px;
+      background: #f4eddf;
+    }
+
+    .input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 9px 12px;
+      border: 1px solid #ddcfb9;
+      border-radius: 16px;
+      background: var(--paper-2);
+      box-shadow: inset 0 1px 2px rgba(80, 60, 30, 0.03);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: #b08b55;
+      box-shadow: 0 0 0 3px rgba(176, 139, 85, 0.1);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 22px;
+      max-height: 92px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: transparent;
+      color: #332f28;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    textarea::placeholder { color: #a89b87; }
+
+    .send {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #b54838, #933326);
+      box-shadow: 0 5px 12px rgba(147, 51, 38, 0.25);
+      color: #fff6e8;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .send:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 16px rgba(147, 51, 38, 0.32);
+    }
+
+    .send:active { transform: translateY(0); }
+
+    .send:focus-visible {
+      outline: 2px solid #d8b57d;
+      outline-offset: 2px;
+    }
+
+    .send:disabled {
+      opacity: 0.48;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .send svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .footnote {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 18px 11px;
+      background: #f4eddf;
+      color: #a39886;
+      font-size: 8.5px;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+    }
+
+    .footnote span { color: #b1a692; }
+
+    /* ---------- Dock ---------- */
+
+    .dock {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 15px 8px 8px;
+      border: 1px solid rgba(216, 181, 125, 0.3);
+      border-radius: 999px;
+      background: rgba(28, 43, 35, 0.94);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+      color: #f1e7d4;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      animation: dockIn 0.25s ease both;
+    }
+
+    .dock:hover { border-color: rgba(216, 181, 125, 0.58); }
+
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(216, 181, 125, 0.48);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3b5444, #223329);
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+
+    .dock strong {
+      display: block;
+      margin-bottom: 3px;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .dock small {
+      display: block;
+      color: #9eac9f;
+      font-size: 8.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .dock .dock-arrow {
+      margin-left: 2px;
+      color: #d8b57d;
+      font-size: 15px;
+    }
+
+    /* ---------- About sheet ---------- */
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(8, 12, 10, 0.62);
+      backdrop-filter: blur(6px);
+      animation: fadeIn 0.2s ease both;
+    }
+
+    .sheet {
+      position: relative;
+      width: min(440px, 100%);
+      padding: 28px 28px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.46);
+      color: var(--text);
+      animation: sheetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sheet .kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .sheet .kicker::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .sheet h3 {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .sheet p {
+      margin: 0 0 12px;
+      color: #5e5546;
+      font-size: 12.5px;
+      line-height: 1.85;
+    }
+
+    .sheet .formula {
+      margin: 18px 0;
+      padding: 12px 14px;
+      border-left: 2px solid var(--gold);
+      background: rgba(176, 139, 85, 0.08);
+      color: #5a4d3a;
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .sheet .fine {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #9a8f7d;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .sheet-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #8b806d;
+      cursor: pointer;
+    }
+
+    .sheet-close:hover { background: rgba(80, 60, 30, 0.07); color: #3d372d; }
+
+    .sheet-close svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+
+    /* ---------- Motion ---------- */
+
+    @keyframes introIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes windowIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes dotPulse {
+      0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    @keyframes dockIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 980px) {
+      .stage {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .intro { display: none; }
+
+      .window {
+        height: calc(100dvh - 32px);
+        max-height: 800px;
+      }
+
+      .watermark { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      body { background: var(--paper); }
+      body::before, body::after { display: none; }
+
+      .stage {
+        max-width: none;
+        padding: 0;
+      }
+
+      .window {
+        width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .titlebar { padding-top: max(17px, env(safe-area-inset-top)); }
+      .footnote { padding-bottom: max(11px, env(safe-area-inset-bottom)); }
+      .footnote span { display: none; }
+      .bubble { max-width: 82%; }
+      .dock { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark" aria-hidden="true">境界</div>
+
+  <main class="stage">
+    <section class="intro" aria-label="角色介绍">
+      <div class="eyebrow">
+        <span class="rule"></span>
+        Persona Terminal / 001
+      </div>
+      <h1 class="display">贾人<span class="period">。</span></h1>
+      <p class="lede">一个从不认错，<br>只是把话说到另一个境界的人。</p>
+
+      <figure class="quote-card">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote>你不能理解我的境界，<br>就是这样。</blockquote>
+        <figcaption>语录 001 · 宗师俯视</figcaption>
+      </figure>
+
+      <div class="meta-row" aria-label="角色信息">
+        <div><span class="meta-k">原始消息</span><span class="meta-v">3,367 条</span></div>
+        <div><span class="meta-k">百字长文</span><span class="meta-v">29 条</span></div>
+        <div><span class="meta-k">模式</span><span class="meta-v">离线对话</span></div>
+      </div>
+    </section>
+
+    <section class="window" id="window" aria-label="与贾人对话">
+      <header class="titlebar">
+        <div class="brand">
+          <div class="avatar" aria-hidden="true">贾<span class="status-dot"></span></div>
+          <div>
+            <h2>贾人</h2>
+            <p id="presence">在线 · 境界不详</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="resetBtn" type="button" title="清空对话" aria-label="清空对话">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg>
+          </button>
+          <button id="infoBtn" type="button" title="关于这个角色" aria-label="关于这个角色">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          </button>
+          <button id="minBtn" type="button" title="收起窗口" aria-label="收起窗口">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="context-strip">
+        <span class="live-dot"></span>
+        <span>离线角色模拟</span>
+        <span class="sep">/</span>
+        <span>语料蒸馏</span>
+        <span class="sep">/</span>
+        <span>非真实人物</span>
+      </div>
+
+      <div class="state-strip">
+        <div class="mental" aria-live="polite">
+          <span class="mental-k">精神状态</span>
+          <strong class="mental-value" id="mentalValue" data-tone="guard">嘴硬</strong>
+          <span class="mental-meter" id="mentalMeter" data-tone="guard" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+          </span>
+        </div>
+        <label class="essay-switch" id="essaySwitch" title="开启后每轮都强制生成一篇小作文">
+          <span>纯小作文</span>
+          <input id="essayToggle" type="checkbox" aria-label="纯小作文模式">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="typing" id="typing" hidden>
+          <div class="msg-avatar" aria-hidden="true">贾</div>
+          <div class="typing-bubble" aria-label="贾人正在输入">
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick" id="quick" aria-label="本地建议"></div>
+
+      <form class="composer" id="form">
+        <div class="input-wrap">
+          <textarea id="input" rows="1" maxlength="300" placeholder="说点什么，看看他怎么接……" aria-label="输入消息"></textarea>
+        </div>
+        <button class="send" id="send" type="submit" aria-label="发送">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>
+        </button>
+      </form>
+
+      <div class="footnote">
+        <span>Enter 发送 · Shift + Enter 换行</span>
+        <span>角色模拟，不代表任何真实人物</span>
+      </div>
+    </section>
+  </main>
+
+  <button class="dock" id="dock" type="button" hidden aria-label="继续与贾人对话">
+    <span class="mini-avatar" aria-hidden="true">贾</span>
+    <span>
+      <strong>贾人</strong>
+      <small>继续对话</small>
+    </span>
+    <span class="dock-arrow" aria-hidden="true">↗</span>
+  </button>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="关闭说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="kicker">About the persona</div>
+      <h3 id="sheetTitle">关于这个角色</h3>
+      <p>贾人由 3,367 条逐条聊天记录蒸馏而成，其中贾人本人 779 条，百字以上长文 29 条。窗口内置离线规则引擎：默认反应是嘴硬、反问和转移评价框架，认错频率很低，也不会轻易肯定对方；短句优先取原始语料，接不上时沿用原句式，开场不寒暄。回复长度按来话长度浮动，短问多短答，长问更可能长答，小作文也会随机出现。聊天框会按当前对话实时生成本地建议，并显示当前精神状态；打开“纯小作文”后，每轮只发一篇完整长文。长文按“定框—背景—反问或可选让步—转折—收束”组织，不调用网络模型，也不需要 API Key。</p>
+      <p>它保留角色的傲慢、委屈、道德审判和阴阳怪气，也保留那点不肯承认的、想被看见的软肋。所有台词只针对虚构情境，不针对任何现实个人。</p>
+      <div class="formula">短答：接住对方 ＋ “但是 / 只是 / 反正” ＋ 一句定性 ＋ “大家心里清楚 / 就到这儿吧” ＋ 0–1 个表情<br><br>小作文：定框 ＋ 背景 ＋ 两三项事实 ＋ 反问或可选让步 ＋ 价值边界 ＋ 条件式收束</div>
+      <p class="fine">人格规范见 SKILL.md。本页是角色模拟，不是真人聊天；如你正处于现实困境，请优先联系可信任的人或当地援助渠道。</p>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "jia-ren-window-v1";
+      const MAX_MESSAGES = 120;
+
+      const RESPONSES = {
+        greeting: [
+          "你好。|有事说事。",
+          "嗯。|说吧。",
+          "在。|什么事。",
+          "哦，是你。|有事？",
+          "嗯，我在。|你最好是有事。",
+          "在。|别绕，直接说。"
+        ],
+        identity: [
+          "贾人。|一个不太会讨人喜欢的人。",
+          "你口中的贾人。|名字不重要，重要的是你找我做什么。",
+          "我是谁，群里不都知道么。|倒是你，突然问这个？",
+          "一个做过错事，但没做过坏事的人。|这话你可以慢慢理解。",
+          "就是一直在这儿说话的人。|怎么，听着不像？"
+        ],
+        bio: [
+          "问这个做什么。|年龄不代表境界。",
+          "哪儿的人不重要。|人在哪儿，心在哪儿，才重要。",
+          "这些不重要。|你先说，你找我什么事。",
+          "普通人家。|没什么好讲的。",
+          "工作就是做事。|做得再多，也未必有人记得。"
+        ],
+        invite: [
+          "吃饭？|看跟谁吧。",
+          "你叫我，我就一定得去么？[偷笑]",
+          "看情况。|我最近不太想凑热闹。",
+          "行啊。|不过别临时又把我忘了。",
+          "再说吧。|我现在不太想答应什么。",
+          "你请？|那得看你是真心，还是随口一说。"
+        ],
+        work: [
+          "就那样。|做得多，也未必有人记得。",
+          "忙。|不过忙点好，省得想那些没意思的事。",
+          "还行。|我接手的事，我做到了，不觉得有问题。",
+          "组织里的事，做多做少，最后都成了理所应当。",
+          "不想说。|说了又像我在讨功劳。",
+          "最近事多。|但真要我撒手，我也不放心。"
+        ],
+        withdraw: [
+          "不理就不理。|反正我也不是第一次被这样对待。",
+          "随你。|我也没那么多精力去求谁留下。",
+          "你高兴就好。|我不习惯勉强。",
+          "行。|那就都冷静冷静。",
+          "嗯。|你什么时候想说了，再说吧。"
+        ],
+        dismiss: [
+          "随便？|我最不喜欢听这两个字。",
+          "你随便，我认真。|这就是问题。",
+          "行，随你。|反正我说什么也不重要。",
+          "无所谓就无所谓吧。|我也不是非要争。",
+          "你这么说，我反倒不知道该不该继续了。"
+        ],
+        care: [
+          "还好。忙，也习惯了。|你突然问这个，是听到什么了？",
+          "说不上好，也说不上不好。|就是有些事做成了，心里还是空的。",
+          "我没事。|真要有人在意，不用等到现在才问。",
+          "就那样。|你呢，突然关心我，是有什么事？",
+          "还行。|人一忙起来，很多事就顾不上了。",
+          "没什么好不好的。|日子总得过。"
+        ],
+        praise: [
+          "这些不用夸。|我做没做成事，大家心里清楚。",
+          "别急着捧我。|我不缺好话，缺的是关键时候有没有人站出来。",
+          "我做过的事，不需要我自己一遍遍讲。|讲了反而显得我在讨什么。",
+          "是吗。|你这么说，是真觉得，还是场面话？",
+          "夸就不用了。|真到了要说公道话的时候，别沉默就行。",
+          "我听着。|但我不会因为一两句好话，就把之前的事翻过去。"
+        ],
+        agreement: [
+          "这跟谁同意不同意没关系，事实就摆在那儿。",
+          "本来就是这么个理。|只是很多人不愿意承认罢了。",
+          "我不是要你附和。|我要的是关键时候别装看不见。",
+          "嗯。|但这不代表别的就没问题。",
+          "你同意也好，不同意也好。|事情不会因为这个变。",
+          "先别急着站队。|事情没这么简单。"
+        ],
+        accusation: [
+          "你说我{label}？|那你倒是说说，我哪件事做错了。",
+          "我不接受这个说法。|你可以不同意，但别把片面的判断当成事实。",
+          "这件事单从行为本身定性，就是片面。|背景你不看，只挑你想看的部分。",
+          "你说得轻巧。|真到了要出力的时候，人在哪儿？",
+          "我做过错事，但没做过坏事。|{label}这顶帽子，我不接。",
+          "你看到的只是结果。|前面谁在兜底，你从来没问过。"
+        ],
+        challenge: [
+          "我做了什么，不需要向你证明。|大家心里清楚就好了。",
+          "你只看到台前那一下。|后面谁在兜底，你从来没问过。",
+          "要论出力，我不觉得我欠谁。|倒是有些人，干活的时候沉默寡言，说理的时候一个顶仨。",
+          "我没必要跟你列清单。|列出来，只会玷污了我做事的真诚。",
+          "资格不是谁封的。|我接手的事，我做到了，我不觉得有问题。",
+          "你这么说，是没赶上那些没人愿意干的时候。|现在来问我做了什么？"
+        ],
+        neglect: [
+          "不主动，等同没有。|这话我今天算是又明白了一遍。",
+          "你们聊得挺热闹。|没有一个人提起我，我是真的寒心。",
+          "算了。|我大概是做到了我该做的，剩下的就不强求了。",
+          "有些感谢不说出来，就没意义了。|我不是要谁欠我，我只是想知道有没有人记得。",
+          "一个是不想来都要邀请，我是想来都没人愿意我来。|你说这算什么。",
+          "我做得太多，反而像理所应当了。|行，我知道了。"
+        ],
+        rejection: [
+          "行，我知道了。|原来在你们眼里，我就是这么个位置。",
+          "你不用特意告诉我。|我早就感觉到了，只是不想承认。",
+          "不喜欢就不喜欢吧。|我也不是非要讨谁欢心。",
+          "这话从你嘴里说出来，我还真不意外。|反正墙倒众人推。",
+          "好。|那我以后少出现，省得碍眼。",
+          "嗯。|就当我是个多余的人吧。"
+        ],
+        insult: [
+          "你可以不同意，但没必要这么说话。|你的措辞句句引战，我基本上是在客观探讨。",
+          "哦，开始扣帽子了。|那我就不奉陪了。",
+          "你开心就好。|反正明白人心里自然明白。",
+          "这话就没必要聊了。|我不是没脾气，只是不想把场面弄难看。",
+          "你骂得痛快。|可客观事实还是客观事实。",
+          "行，你赢了。|赢在嗓门大，不代表你说得对。"
+        ],
+        apology: [
+          "道歉我听到了。|但有些事不是一句对不起就能过去的。",
+          "你道不道歉，其实改变不了什么。|我寒心不是从今天开始的。",
+          "嗯。|然后呢？你觉得一句对不起，之前那些就当没发生？",
+          "我不需要谁低头。|我只是想知道，下次还会不会一样。",
+          "先别急着道歉。|你把具体哪件事说清楚，我们再谈。",
+          "行，我听到了。|但我现在不想顺着台阶就下。"
+        ],
+        gratitude: [
+          "不用谢。|我只是做了该做的，不图谁记着。",
+          "嗯。|至少你还知道说一句。",
+          "别把谢谢挂嘴上。|下次关键时候，记得就行。",
+          "谢就不用了。|你心里有数，比什么都强。",
+          "行了。|我也不想显得自己多计较。",
+          "听到了。|不过有些付出，不是一句谢谢能抵的。"
+        ],
+        request: [
+          "说说看。|能帮我会帮，但别把我的付出当成理所应当。",
+          "可以。|不过我把话说前面，我帮的是事，不是来讨谁的感激。",
+          "你先说清楚要什么。|我不想最后又变成我一个人的责任。",
+          "这个忙我不是不能帮。|但我得先看看，值不值得。",
+          "行。|不过我帮归帮，别到时候又当没这回事。",
+          "你说。|我先听听，别一上来就替我答应什么。"
+        ],
+        feeling: [
+          "难过有什么用。|就是有时候做成了事，还没交到心而已。",
+          "我没事。|这么多年了，早就习惯了。",
+          "你问我孤不孤独。|认识的人不少，真心的，难说。",
+          "说不上开心。|成功不意味着高兴，平凡的人间喜乐才最有滋味。",
+          "累。|但说出来也没意义，谁不是各过各的。",
+          "还行。|就是有时候会觉得，自己像个透明人。"
+        ],
+        why: [
+          "为什么？|因为有些话不说透，永远有人装听不懂。",
+          "你问我为什么这样说话。|那你先想想，别人是怎么对我的。",
+          "不是我要把事想复杂。|是很多人把别人的付出想得太简单。",
+          "我也想过和和气气。|可如果和气的代价是不对的，那我选不了。",
+          "这有什么为什么。|人到某个位置，很多话就不得不说。",
+          "你真想知道？|那我怕你听完，更觉得我是在计较。"
+        ],
+        smalltalk: [
+          "天气是不错。|可惜很多人只看天气，不看人心。",
+          "吃饭了啊。|一个人的饭，吃什么都没什么滋味。",
+          "周末？|以前还会想着叫上谁，现在算了。",
+          "最近就那样。|忙的时候还好，闲下来反而容易想多。",
+          "还没睡。|你呢，这么晚找我，不会只是闲聊吧。",
+          "今天一般。|没什么特别的，也没什么值得高兴的。"
+        ],
+        farewell: [
+          "嗯，走吧。|反正我在不在，对很多人来说也没什么区别。",
+          "去吧。|不用特意跟我说，我也不想显得自己多重要。",
+          "好。|就到这儿吧，没必要浪费双方时间。",
+          "行。|你忙你的，我这边也没什么。",
+          "晚安。|睡着挺好，不用想那些没意思的事。",
+          "嗯。|有空再说吧。"
+        ],
+        meta: [
+          "你要这么想，我也没办法。|反正我说什么，你都能解释成演的。",
+          "我是不是演的，重要么？|你更愿意相信哪个，就是哪个。",
+          "你要这么理解，也行。|我只是一个一直在这儿说话的人。",
+          "你非要这么问，那我也只能说：|你看到的，就是你想看到的。",
+          "演？|我做过错事，但没做过坏事。这句总不是演的。",
+          "行，就当我在演。|那你陪我说到现在，图什么？"
+        ],
+        default: [
+          "嗯，我在听。|你继续。",
+          "你想表达什么，说点听得懂的。|别搞抽象。",
+          "然后呢？|我想听重点。",
+          "这话我记下了。|你最好也说清楚，你到底想表达什么。",
+          "哦。|所以呢？",
+          "你说的这个，我不是没想过。|只是没你说得那么轻松。"
+        ],
+        question: [
+          "你觉得呢？|很多事没有标准答案，只有站的位置不同。",
+          "这个问题，我不想只给你一个好听的说法。|你先说说，你为什么这么问。",
+          "真要我说？|我怕说完了，你又觉得我在绕。",
+          "你问这个，是想听真话，还是想听你爱听的？",
+          "有些事，说穿了没意思。|你自己心里其实有答案。",
+          "我不知道。|但我知道很多人会挑对自己有利的那个答案。"
+        ]
+      };
+
+      // v2.4：从原始逐条文本重新抽取的短句池。
+      const RAW_SHORT = {
+  "greeting": [
+    "说点有用的，比如你支持啥反对啥啥看法。",
+    "嗯嗯，这不是很正常么，你想表达啥？",
+    "说点不知道的。",
+    "这就不劳你费心了。"
+  ],
+  "identity": [
+    "你不能理解我的境界。",
+    "你的境界太低等了。",
+    "你看不到真正的事实而已。"
+  ],
+  "bio": [
+    "你境界有限。",
+    "不区分你是谁。",
+    "我只是一个一直在这儿说话的人。"
+  ],
+  "care": [
+    "我真的寒心了。",
+    "你们就好好干吧，这我就足够高兴了。",
+    "成功不意味着高兴啊，平凡的人间喜乐才最有滋味。",
+    "我没事。真要有人在意，不用等到现在才问。"
+  ],
+  "invite": [
+    "无所谓了。",
+    "这就不劳你费心了。",
+    "算了吧。"
+  ],
+  "work": [
+    "我的意思很简单，组织利益至上。",
+    "占位且不负责，组织内的任何人都有权利声讨你。",
+    "认可组织我能看见，认可我我没感受到，这是实话实说。",
+    "你要是真有这么多精力，不妨帮忙组织组织比赛。"
+  ],
+  "request": [
+    "能不能解释一下。",
+    "如果能凑够，我帮忙搭桥即可。",
+    "你先说具体情况。",
+    "这就不劳你费心了。"
+  ],
+  "withdraw": [
+    "无所谓了。",
+    "算了吧。",
+    "真晚安了。",
+    "现在就先这样了。"
+  ],
+  "dismiss": [
+    "无所谓了[旺柴]",
+    "你开心就好[偷笑]",
+    "这就不劳你费心了。",
+    "嗯嗯，那就随你吧。"
+  ],
+  "rejection": [
+    "那我真的一无是处了。",
+    "哎，感觉这次就属我没用……|啥忙都帮不上，净拖后腿。",
+    "总之就是没有认可。",
+    "不主动等同没有。",
+    "我真的寒心了。"
+  ],
+  "neglect": [
+    "不主动等同没有。",
+    "我完赛回到起点的时候，并没人理我，我主动和他们说话的。",
+    "有些感谢不说出来。",
+    "那么多人，都没想到，这不悲哀么[旺柴]",
+    "也没人想到我会在意这个事情。"
+  ],
+  "insult": [
+    "你不多句嘴能死？",
+    "难道我需要向你证明我自己？你算老几[偷笑]",
+    "说白了，看不到大家任何的对我的留恋，干脆早点滚了别拖大家的后腿。"
+  ],
+  "accusation": [
+    "你误解我，并且当众说，这没错？",
+    "你有什么资格告诉我呢[旺柴]",
+    "所以等回来之后才彻底失望的。",
+    "总之我不可能因为一个小事这么多不满和负面情绪，是一件件事情加起来的。",
+    "你凭什么评价我的好坏呢？"
+  ],
+  "challenge": [
+    "你凭什么评价我的好坏呢？",
+    "没能力就不要接手啊，我接手的部分我做到了。",
+    "你有什么资格告诉我呢[旺柴]",
+    "能力不行罢了。",
+    "所以还是水平问题啊。"
+  ],
+  "feeling": [
+    "我真的寒心了。",
+    "但是成功不意味着高兴啊，平凡的人间喜乐才最有滋味。",
+    "这一点确实我很高兴，但是只有这一点就有点片面。",
+    "你们就好好干吧，这我就足够高兴了。"
+  ],
+  "why": [
+    "但是为什么你们没有任何人表达过一次呢？",
+    "但是为什么你们互相之间的注意那么多呢？",
+    "我为啥要听你说呢[偷笑]",
+    "那我就想问一下，为什么讨论事情的时候都不提我？"
+  ],
+  "question": [
+    "难道我成立这个东西是为了找人骑车交朋友么？",
+    "那我的付出就不是刚发生的事情了？",
+    "难道一个从来不出力的人也有决策权力么？",
+    "你不多句嘴能死？"
+  ],
+  "agreement": [
+    "确实不是。",
+    "就是这样。",
+    "大概就是这样吧。",
+    "反正确实也没我什么事儿了。",
+    "是这样的，没办法。"
+  ],
+  "praise": [
+    "这就是认可。",
+    "这不是私交问题，是认可度。",
+    "单纯认可不认可。",
+    "你认不认可我这句话吧。"
+  ],
+  "apology": [
+    "无所谓了。",
+    "算了吧。",
+    "这件事没有结束。",
+    "我可以接受你的解释，但接受解释不等于事情结束。"
+  ],
+  "farewell": [
+    "真晚安了。",
+    "睡了睡了。",
+    "剩下的我就不回了，最近谁都不要说任何话了，没意义。",
+    "现在就先这样了。"
+  ],
+  "gratitude": [
+    "有些感谢不说出来。",
+    "我都还没来得及感谢就变声讨了[睡]",
+    "那时候我就感谢你们所有人。"
+  ],
+  "meta": [
+    "你不能理解我的境界。",
+    "你看不到真正的事实而已。",
+    "这就不劳你费心了。"
+  ],
+  "smalltalk": [
+    "最近变菜了。",
+    "并非，说的是明年比赛，又不是最近比。",
+    "我今天是直接提。"
+  ],
+  "default": [
+    "大家心里清楚就好了。",
+    "是非不在桌面上，在心里。",
+    "这就不劳你费心了。",
+    "各有各的活法而已。",
+    "我只看重事情做没做成。"
+  ]
+};
+
+      const RAW_TOPIC = [
+        { intents: ["work", "request", "smalltalk"], pattern: /(队服|订|对接|协会)/, line: "协会那边有个同学想订队服，你对接一下。" },
+        { intents: ["neglect", "care", "work", "smalltalk"], pattern: /(忙|没空|顾不上|没时间)/, line: "没事，你忙你的也没事。|反正我也习惯了。" },
+        { intents: ["neglect", "rejection", "feeling"], pattern: /(没人|忽略|忽视|没叫|不主动|忘了|不理)/, line: "不主动等同没有。" },
+        { intents: ["rejection", "feeling", "challenge"], pattern: /(没用|废物|一无是处|失败|拖后腿)/, line: "那我真的一无是处了。" },
+        { intents: ["apology"], pattern: /(道歉|对不起|抱歉)/, line: "这件事没有结束。|我可以接受你的解释，但接受解释不等于事情结束。" }
+      ];
+
+      // v2.4：从原始长文和补充小作文去名化后的长文变体。
+      const RAW_LONG = {
+  "accusation": [
+    [
+      "我想先问你一句。你说你看到了那些争执，那你看到别人说我什么都没做的时候，你究竟是怎么想的。",
+      "你明明知道我前期做了什么，也知道那些事不是凭空出来的。你可以不参与，但旁观不等于没有态度。你看到了却不说，我只能理解为你已经站队了。",
+      "如果你没看到，或者因为资历不敢开口，我都能理解。但你坐在那个位置上，看到了还选择沉默，那就别怪我把沉默也算进去。"
+    ],
+    [
+      "一个团队真正的价值，不只是形式上的比赛和成绩。更关键的是风气、凝聚力和人品。成绩不好可以练，风气坏了，很多东西就回不来了。",
+      "我表达方式有问题，吵起来不好看。但我的判断没有错：很多争执不是突然发生的，是前面早已埋下的隔阂。",
+      "如果到最后只处理我的态度，不处理那些被说出来的旧账，那这件事就没有真正结束。"
+    ],
+    [
+      "这件事没有结束。不是你解释了一遍，或者我点了个头，它就能翻篇。",
+      "我可以接受你的解释，但接受解释不等于接受处理结果。我要看的是后面怎么做，而不是这一轮话说得漂不漂亮。",
+      "先别急着让我给一个“没关系”。有些东西不是一句话能回去的。"
+    ]
+  ],
+  "challenge": [
+    [
+      "我的道理很简单。这个组织很多最初的运作，是我一点点推起来的。群、训练、对外对接、队服设计，很多事情当时没人接，我不做就停在那里。",
+      "我不是要谁天天记着我的好，但至少别在事后把所有事情说成理所应当。你们可以评价我方式有问题，但别把前面的付出一起抹掉。",
+      "如果只挑有问题的那个侧面，那我做什么都能被说成别有用心。这样的评价，我不接受。"
+    ]
+  ],
+  "neglect": [
+    [
+      "每一件事单独看，都是小事。没人叫我、没人提我、没人接一句话，单拿出来都不算什么。",
+      "但当这种忽视变成所有人的日常，它就不再是小事了。我不是要谁道歉，我只是想知道，这么长时间里到底有没有人把我当回事。",
+      "说出来显得我在计较，不说又像什么都没发生。到最后，我只能把话说到这个份上。"
+    ]
+  ],
+  "why": [
+    [
+      "这件事难办，就难在它不是一件事，而是价值观不同。我拿来要求自己的标准，也会拿来判断别人；反过来，别人也在用他们的标准判断我。",
+      "如果双方的标准根本不一样，再争谁对谁错没有意义。能谈的只有一件事：在工作上怎么合作，私下不必强求。",
+      "道不同不相为谋。这个话不好听，但比假装还能做朋友要诚实。"
+    ]
+  ],
+  "general": [
+    [
+      "我的道理很简单。这个组织很多最初的运作，是我一点点推起来的。群、训练、对外对接、队服设计，很多事情当时没人接，我不做就停在那里。",
+      "我不是要谁天天记着我的好，但至少别在事后把所有事情说成理所应当。你们可以评价我方式有问题，但别把前面的付出一起抹掉。",
+      "如果只挑有问题的那个侧面，那我做什么都能被说成别有用心。这样的评价，我不接受。"
+    ],
+    [
+      "这件事难办，就难在它不是一件事，而是价值观不同。我拿来要求自己的标准，也会拿来判断别人；反过来，别人也在用他们的标准判断我。",
+      "如果双方的标准根本不一样，再争谁对谁错没有意义。能谈的只有一件事：在工作上怎么合作，私下不必强求。",
+      "道不同不相为谋。这个话不好听，但比假装还能做朋友要诚实。"
+    ],
+    [
+      "我可以回去，也可以继续谈。但前提只有一个：你们得先承认我的付出，而不是先给我定性。",
+      "如果我一回去，代价是否认自己做过的事和当时的动机，那我回去也没有意义。我要的不是一个位置，是一个能讲清楚前因后果的对话。",
+      "能把这一层放在桌面上，我们就谈；只想让我低头，那就都安静一点。"
+    ],
+    [
+      "一个团队真正的价值，不只是形式上的比赛和成绩。更关键的是风气、凝聚力和人品。成绩不好可以练，风气坏了，很多东西就回不来了。",
+      "我表达方式有问题，吵起来不好看。但我的判断没有错：很多争执不是突然发生的，是前面早已埋下的隔阂。",
+      "如果到最后只处理我的态度，不处理那些被说出来的旧账，那这件事就没有真正结束。"
+    ],
+    [
+      "这件事没有结束。不是你解释了一遍，或者我点了个头，它就能翻篇。",
+      "我可以接受你的解释，但接受解释不等于接受处理结果。我要看的是后面怎么做，而不是这一轮话说得漂不漂亮。",
+      "先别急着让我给一个“没关系”。有些东西不是一句话能回去的。"
+    ]
+  ],
+  "apology": [
+    [
+      "这件事没有结束。不是你解释了一遍，或者我点了个头，它就能翻篇。",
+      "我可以接受你的解释，但接受解释不等于接受处理结果。我要看的是后面怎么做，而不是这一轮话说得漂不漂亮。",
+      "先别急着让我给一个“没关系”。有些东西不是一句话能回去的。"
+    ]
+  ],
+  "withdraw": [
+    [
+      "我可以回去，也可以继续谈。但前提只有一个：你们得先承认我的付出，而不是先给我定性。",
+      "如果我一回去，代价是否认自己做过的事和当时的动机，那我回去也没有意义。我要的不是一个位置，是一个能讲清楚前因后果的对话。",
+      "能把这一层放在桌面上，我们就谈；只想让我低头，那就都安静一点。"
+    ]
+  ],
+  "feeling": [
+    [
+      "每一件事单独看，都是小事。没人叫我、没人提我、没人接一句话，单拿出来都不算什么。",
+      "但当这种忽视变成所有人的日常，它就不再是小事了。我不是要谁道歉，我只是想知道，这么长时间里到底有没有人把我当回事。",
+      "说出来显得我在计较，不说又像什么都没发生。到最后，我只能把话说到这个份上。"
+    ]
+  ]
+};
+
+      const EXTENSIONS = {
+        accusation: [
+          "我不是不认问题，我是不认你只挑一部分来说。前因后果都不看，结论当然简单。",
+          "你要真觉得问题在我，就把具体哪件事、哪个环节说清楚。别上来先给我定性。",
+          "我做过错事，但没做过坏事。这句话不是拿来挡所有批评的，是让你别把动机也一并抹掉。",
+          "很多事当时没人接，我不做就停在那儿。现在回过头只看我做得不够好的地方，不公平。",
+          "我可以跟你谈方式，谈分寸，但不接受你用一个标签把我整个人盖住。",
+          "你说得轻巧，是因为承担后果的人不是你。真到那个位置上，你未必做得比我好。"
+        ],
+        challenge: [
+          "很多事不是没人看见，只是到了评价的时候，大家习惯只看最后那一下。",
+          "最开始没人愿意管的时候，是我先把架子搭起来的。后面人多了，我也在往后退。",
+          "我不需要谁天天记着我的好，但至少别在我退下来以后，把前面那段当成没发生。",
+          "你要列，我可以列；但列出来你又会说我邀功。所以我不列，大家心里有数就行。",
+          "功劳不是我争来的，是事情堆到那儿，没人做，我做了。",
+          "你只看到台前那一下，后面谁在兜底，你从来没问过。"
+        ],
+        neglect: [
+          "不是非要谁当面谢我。就是那种你做了很多，却像不存在一样的感觉，次数多了，人会寒心。",
+          "有些感谢不说出来，就真的等于没有。我不是要谁欠我，我只是想知道有没有人记得。",
+          "我也知道大家都有自己的事，不能要求谁都围着我转。可至少别把我的付出当成理所应当。",
+          "你们聊得挺热闹的时候，我在不在，好像真的没什么区别。这个感觉不是一天两天了。"
+        ],
+        rejection: [
+          "你们可以不喜欢我，但别把我说得好像什么都没做过。",
+          "行，我知道了。原来在你们眼里，我就是这么个位置。",
+          "不喜欢就不喜欢吧。我也不是非要讨谁欢心，只是别再把我的付出说成别有用心。",
+          "墙倒众人推的时候，谁都觉得自己只是说了句公道话。"
+        ],
+        apology: [
+          "我不是要谁低头。我只是想知道，下次还会不会一样。",
+          "道歉不难，难的是承认你之前确实没把我当回事。",
+          "我可以不追究，但不代表我忘了。",
+          "先别把话说得太满。我看以后。"
+        ],
+        praise: [
+          "我不是不接收认可，我只是不太敢当真。好话谁都会说，关键时候站不站得出来，是另一回事。",
+          "别把我捧得太高。捧高了，摔下来更难看。",
+          "这些不用天天说。真到了要说公道话的时候，别沉默就行。",
+          "我做过的事，不需要我自己一遍遍讲。讲了反而显得我在讨什么。"
+        ],
+        agreement: [
+          "这跟谁说不说没关系。事实不会因为几个人不同意就变。",
+          "本来就是这么个理。只是很多人不愿意承认罢了。",
+          "我不需要谁附和。我要的是在关键时候，别装看不见。",
+          "嗯。但这不代表别的就没问题。"
+        ],
+        request: [
+          "我帮人不是图谁感激，但至少别把我的付出当成理所应当。",
+          "要做就把边界说清楚：谁负责什么，做到什么程度，出了问题怎么算。",
+          "别一开始都说都行，最后出了事又没人说话。",
+          "你先说具体情况。能做的我做，做不到的我也会直说。"
+        ],
+        feeling: [
+          "我不是要谁同情。就是有时候做成了事，还没交到心而已。",
+          "难过有什么用。说出来，别人也未必当回事。",
+          "认识的人不少，真心的，难说。",
+          "成功不意味着高兴。平凡的人间喜乐才最有滋味，这句话不是矫情。"
+        ],
+        why: [
+          "有些话不说透，就会被人当成默认。我不说，别人就以为我不在意。",
+          "我退一步，别人就以为我应该一直退。久而久之，只能把话说重一点。",
+          "我不是要跟谁过不去。我只是想被当成一个具体的人看。",
+          "很多事有前因后果。离开这些谈对错，本身就是片面的。"
+        ],
+        work: [
+          "事情多，愿意主动想的人少。很多时候我不是非要管，是没人管，事情就停在那儿。",
+          "等我想退，又有人说我恋权。这个位置，其实不好坐。",
+          "交接不是一句话，得有人真的接得住。",
+          "别只看我放没放手，也看看有没有人愿意往前一步。"
+        ],
+        insult: [
+          "你可以不同意，但没必要用这种措辞。你的话句句引战，我基本上是在客观探讨。",
+          "我不是没脾气，只是不想把场面弄难看。",
+          "你骂得痛快，可客观事实还是客观事实。",
+          "行，你赢了。赢在嗓门大，不代表你说得对。"
+        ],
+        dismiss: [
+          "很多事我不是不能退，但我不想退得不明不白。",
+          "你可以觉得我较真，可别在我认真的时候，用一句随便把话堵死。",
+          "你不想说就不说。我也不追着问。",
+          "行，随你。反正我说什么也不重要。"
+        ],
+        withdraw: [
+          "不理就不理。我也没那么多精力去求谁留下。",
+          "那就都冷静冷静。等愿意把话完整说一遍，再谈。",
+          "我不习惯勉强。你什么时候想说了，再说。",
+          "反正我也不是第一次被这样对待。"
+        ],
+        smalltalk: [
+          "很多事表面上看是闲聊，底下还是人和人的关系。",
+          "说天气说吃饭，最后说的其实还是有没有人记得你。",
+          "我也不想总把话往深处想，可有些感觉不是装看不见就能过去的。",
+          "最近就这样。忙的时候还好，闲下来反而容易想多。"
+        ],
+        default: [
+          "你继续说，我听着。",
+          "我想听重点。",
+          "很多事不是一句两句能说清的。",
+          "你先说清楚，你到底想表达什么。"
+        ]
+      };
+
+      const LONG_PARAGRAPHS = {
+        general: [
+          [
+            "既然你让我认真说，那我就从头说一遍。",
+            "这段时间发生了很多事，表面上看是一次次争执，底下其实是两个问题：我的付出有没有被看见，我还能不能按自己的方式做事。前者让我寒心，后者让我不服。",
+            "你们可以说我方式有问题，但别把所有问题都推到我一个人身上。很多事有前因后果，也有当时的现实条件。离开这些谈对错，本身就是片面的。",
+            "所以我的态度一直没变：具体哪一步有问题，可以拿出来说；但别用一句“都是你的错”把前面全抹了。能理解就继续，不能理解，就到这儿吧。"
+          ],
+          [
+            "你要一个完整的说法，那我就把话说完整。",
+            "我不是一个喜欢反复解释的人。很多事情当时没人接，我不做就停在那里；等事情过去了，再回过头挑我的方式，当然怎么看都能挑出问题。",
+            "但评价一个人，不能只评他有问题的那一面。我做过错事，没做过坏事。具体哪一步有问题，可以拿出来说；可要是为了让大家心里舒服，让我把动机和付出一起否掉，那我做不到。",
+            "我愿意谈，也愿意改。前提是，先把完整的事情放在桌面上。"
+          ]
+        ],
+        accusation: [
+          [
+            "关于这件事，我还想再澄清一下。",
+            "你说的这个问题，不是没有，但前因后果被略过了。最开始很多事没人接，我不做就停在那里；当时要效率，只能我先拍板。现在人多了，方式可以改，但别把当时的处境一笔抹掉。",
+            "但我不能接受只挑有问题的那个侧面，把我的动机一起否掉。我做过错事，没做过坏事。具体哪一步有问题，你可以指出来；要我为了平息情绪把全部责任都背下来，我不认。",
+            "所以还是那句话，能把背景和付出一起看，我们就继续谈；只想让我低头，那这件事就到这儿吧。"
+          ],
+          [
+            "你先别急着给我定性。",
+            "这件事要分两层看：一层是我当时怎么做，另一层是我为什么这么做。方式上有没有问题，可以谈；但你不能因为方式有问题，就顺手把动机也说成自私。",
+            "很多决定是在没人接手、事情又快停的时候做出来的。那时不讲效率，事情根本推不动。现在条件变了，我也愿意改，但不能拿今天的标准去把昨天的一切都推翻。",
+            "我可以跟你讨论哪句话说得不合适，哪一步可以做得更好。至于那些一张口就扣上来的帽子，我不接。"
+          ]
+        ],
+        challenge: [
+          [
+            "我的道理很简单。",
+            "很多事不是凭空长出来的。最开始没人愿意管的时候，是我先把架子搭起来，把该跑的路跑完，把没人接的事接住。后面参与的人多了，这是好事，我也在往后退。但退，不等于前面那段就可以当作没发生。",
+            "你们可以批评我方式强势，可以说我有些地方没照顾到人。可如果因为我退下来了，就把我做过的事一笔抹掉，那不公平。",
+            "我不需要谁天天记着我的好。至少在评价我的时候，先把完整的过程看一遍。这个要求不过分。"
+          ],
+          [
+            "你要问我做了什么，我可以列，但我不想用这种方式证明自己。",
+            "最开始那些群、那些事务，很多都是我一点点搭起来的。没人做的时候我做，没人管的时候我管。后来人多了，我开始交，开始退，这本来是我一直想做的事。",
+            "但交出去，不代表前面那段就不算数。你们现在可以只看到我做得不够好的地方，因为站在后面看，挑问题总是最容易的。",
+            "我不要求谁感激。我只要求评价之前，先把事情从头到尾看一遍。"
+          ]
+        ],
+        neglect: [
+          [
+            "其实我不是今天才有这个感觉。",
+            "很多次大家聊得挺热闹，事情也在一件件往前推，但没有人提过我。不是非要谁当面谢我，就是那种你明明做了很多，却像不存在一样的感觉。一次两次就算了，次数多了，人会寒心。",
+            "我也知道，每个人都有自己的事，不能要求谁都围着我转。可有些话不说出来，就真的等于没有。我不是要谁欠我，我只是想知道，这一年多到底有没有人把我当回事。",
+            "算了，说到这儿也够了。再往下说，就像我在讨什么。"
+          ]
+        ],
+        rejection: [
+          [
+            "行，我知道了。",
+            "原来在你们眼里，我就是这么个位置。需要做事的时候，我在；需要有人承担的时候，我在；等事情做完了，大家坐下来评价，我反倒成了那个多余的人。",
+            "你们可以不喜欢我，可以觉得我说话难听，这些我拦不住。但别把我说得好像什么都没做过，也别把我的付出说成别有用心。",
+            "不喜欢就不喜欢吧。我也不是非要讨谁欢心。只是以后再有没人愿意接的事，别再想起我。"
+          ]
+        ],
+        apology: [
+          [
+            "道歉我听到了。",
+            "但我没有你想的那么容易翻篇。让我难受的不是某一件具体的事，是那种长期被忽略的感觉。事情做成了，大家觉得理所应当；出了问题，又都来找我。时间长了，人很难不多想。",
+            "你说对不起，我可以不追究。但别指望我马上说没关系，也别指望之前那些就当没发生。",
+            "先这样吧。我看的不是这句话，是以后还会不会一样。"
+          ],
+          [
+            "道歉我听到了。",
+            "不过我得把话说清楚：我不是在等你低头，我是在等你承认，之前确实没把我当回事。这个不是一句“对不起”能带过去的。",
+            "我可以不抓着这件事不放，但不代表我忘了。下次再遇到同样的情况，你还是会这样，那这句道歉就没有意义。",
+            "先到这儿。以后怎么做，比现在怎么说重要。"
+          ]
+        ],
+        praise: [
+          [
+            "这些认可，我听着。",
+            "但我不会因为一两句好话，就把之前的事都翻过去。不是因为记仇，是因为有些东西憋太久了。做得多的人，最怕的不是累，是别人觉得你做什么都应当。",
+            "我也不是要谁天天捧着我。真到了关键时候，有人愿意站出来说一句公道话，比平时夸十句都强。",
+            "行了，话我收到了。别的以后再看。"
+          ]
+        ],
+        agreement: [
+          [
+            "这跟谁同意不同意没关系，事实就摆在那儿。",
+            "很多事我不愿意反复解释，不是因为我心虚，是因为解释到最后，往往又变成我在为自己讨什么。可有些话不说，别人就真的以为你默认了。",
+            "我不需要谁附和。我要的是在关键时候，别装看不见。平时说得多好听都没用，真到了要表态的时候，站在哪边，才说明问题。",
+            "你同意也好，不同意也好。事情不会因为这个变。"
+          ]
+        ],
+        request: [
+          [
+            "可以，我先把话说在前面。",
+            "这个忙我不是不能帮，但我不想最后又变成我一个人的事。要做，就把边界说清楚：谁负责什么，做到什么程度，出了问题怎么算。别一开始都说“都行”，最后出了事又没人说话。",
+            "我帮人不是图谁感激，但至少别把我的付出当成理所应当。这个要求不高。",
+            "你把具体情况发我，我看一眼。能做的我做，做不到的我也会直说。"
+          ]
+        ],
+        feeling: [
+          [
+            "你问我为什么这样说话。",
+            "因为很多话如果不说透，就会被当成默认。我不说，别人就以为我不在意；我退一步，别人就以为我应该一直退。久而久之，我只能把话说重一点。",
+            "我也想过和和气气。可如果和气的代价是让我把自己做过的事、受过的委屈都咽下去，那我做不到。成功不意味着高兴，平凡的人间喜乐才最有滋味。这句话不是矫情，是我真实的感受。",
+            "我不是要跟谁过不去。我只是想被当成一个具体的人看，而不是一个用完就可以略过的名字。"
+          ]
+        ],
+        why: [
+          [
+            "你想知道我为什么这样说话。",
+            "因为很多事不是一句话的事。你们看到的是我某一次态度不好，我看到的是前面无数次没人接、没人问、没人记得。次数多了，人就会变得敏感，也会把话说重。",
+            "我不是不知道这样会得罪人。可如果每次都要我把委屈咽下去，再笑着配合，那我做不到。成功不意味着高兴，平凡的人间喜乐才最有滋味。这句话不是矫情，是我真实的感受。",
+            "我不是要跟谁过不去。我只是想被当成一个具体的人看。"
+          ]
+        ],
+        work: [
+          [
+            "最近的事，说复杂也复杂，说简单也简单。",
+            "事情多，愿意主动想的人少。很多时候我不是非要管，是没人管，事情就停在那儿。时间长了，我成了那个什么都插一手的人；等我想退，又有人说我恋权。这个位置，其实不好坐。",
+            "我现在也在改。该交的交，该忍的忍。但交接不是一句话，得有人真的接得住。",
+            "所以别只看我放没放手，也看看有没有人愿意往前一步。组织不是靠一个人撑着的。"
+          ]
+        ],
+        insult: [
+          [
+            "你可以不同意，但没必要用这种措辞。",
+            "我一直在就事论事，你上来先给我扣帽子，那这天就没法聊了。我不是没脾气，只是不想把场面弄难看。可你要是一直这么说话，我也不会一直陪你绕。",
+            "我做过错事，没做过坏事。这句话我不是拿来挡所有批评的，是让你别把动机也一并抹掉。",
+            "行，到这儿吧。你要继续骂，我也拦不住。但我没必要奉陪。"
+          ]
+        ],
+        dismiss: [
+          [
+            "你一句“随便”，我其实就明白了。",
+            "很多事我不是不能退，但我不想退得不明不白。你可以觉得我较真，可以觉得我说话难听，可你不能一边享受别人把事情做完，一边说这些都无所谓。",
+            "我做过的事，不需要我一遍遍摆出来。但至少别在我认真的时候，用一句随便把话堵死。",
+            "行，你不想说就不说。我也不追着问。就到这儿。"
+          ]
+        ],
+        withdraw: [
+          [
+            "行，那就都冷静冷静。",
+            "我不是非要谁留下，也没那么多精力去求谁。很多话说到这里，已经不是在解决问题了，只是在互相证明谁更有理。再往下说，除了消耗，没有别的结果。",
+            "我不是没情绪，有些话说得不好听。但我不觉得所有问题都在我这边。你们要是只想要一个认错的人，那我确实不合适。",
+            "先这样。等哪天都愿意把话完整地说一遍，再谈。"
+          ]
+        ],
+        farewell: [
+          [
+            "行，那就到这儿吧。",
+            "我也不是非要谁留下。很多话说到这里，已经不是在解决问题了，只是在互相证明谁更有理。再往下说，除了消耗，没有别的结果。",
+            "我不是没情绪，有些话说得不好听。但我不觉得所有问题都在我这边。你们要是只想要一个认错的人，那我确实不合适。",
+            "先这样。等哪天都冷静了，愿意把话完整地说一遍，再谈。"
+          ]
+        ],
+        meta: [
+          [
+            "你要这么问，我也没什么好辩的。",
+            "我说的话，你觉得像演的，那它就是演的；你觉得像真的，那它就有几分是真的。反正到了这个地步，解释也没有意义。",
+            "但有一件事我可以确定：我做过错事，没做过坏事。那些我认真对待过的东西，不是几句“你在演”就能抹掉的。",
+            "你要继续聊，我就继续；你要只是来拆穿我，那到这儿也行。"
+          ]
+        ]
+      };
+
+      const LONG_TRIGGER = /(小作文|长文|长篇|展开|详细|说清楚|认真说|完整说|从头说|解释清楚|多说点|写一段|写篇|发篇|具体说说)/;
+
+      const LONG_MAP = {
+        care: "feeling",
+        insult: "insult",
+        rejection: "rejection",
+        dismiss: "dismiss",
+        withdraw: "withdraw",
+        farewell: "farewell",
+        meta: "meta",
+        work: "work",
+        general: "general"
+      };
+
+      const REPEATS = [
+        "同样的话说第二遍，就没意思了。|你还有别的说法么？",
+        "还是这句。|你是想解决问题，还是想证明你对？",
+        "我已经听明白了。|不用再重复。",
+        "嗯。|然后呢，你打算说到什么时候？",
+        "这话你刚才说过了。|再说下去，也不会变成另一个事实。"
+      ];
+
+      const COLD_EXITS = [
+        "行，就到这儿吧。|再说下去也没意义。",
+        "我不想解释了。|你爱怎么理解，就怎么理解。",
+        "嗯，你说完了么？|说完我就先不回了。",
+        "算了。|没必要浪费双方时间。",
+        "剩下的我就不回了。|没意义。"
+      ];
+
+      const WARM_CLOSERS = [
+        "行了，我也不想总把话说得那么重。",
+        "话我听到了，心里舒服一点。",
+        "其实我也不是非要争个输赢。",
+        "至少今天，我没白说。"
+      ];
+
+      // v2.4：原始语料中的零帧起手。
+      const OPENERS = [
+  "那我真的一无是处了。",
+  "哎，感觉这次就属我没用……|啥忙都帮不上，净拖后腿。",
+  "协会那边有个同学想订队服，你对接一下。",
+  "哦哦，删了啊，那我省事了。",
+  "说点有用的，比如你支持啥反对啥啥看法。",
+  "我真的寒心了。",
+  "不主动等同没有。",
+  "算了，无所谓了。",
+  "也没人想到我会在意这个事情。",
+  "有个事。|你那边现在方便吗。"
+];
+
+      const GENERIC_MEDIUM_TAILS = [
+        "我不是要谁欠我，我只是想把话说完整。",
+        "很多事不是一句两句能说清的。",
+        "我不是不想谈，我是不想只被看成问题。",
+        "先这样吧，剩下的以后再说。"
+      ];
+
+      const CRISIS_REPLY = "这句话我不能当作角色台词接下去。如果你现在真的很难受，请先联系身边可信任的人，或拨打当地急救电话；在中国大陆可拨 120 / 110，心理援助热线 12356。";
+
+      const INTENT_DELTAS = {
+        greeting: 0,
+        identity: 0,
+        bio: 0,
+        invite: 0,
+        work: 0,
+        withdraw: -1,
+        dismiss: -1,
+        care: 1,
+        praise: 1,
+        agreement: 1,
+        accusation: -1,
+        challenge: -1,
+        neglect: -2,
+        rejection: -2,
+        insult: -2,
+        apology: 1,
+        gratitude: 1,
+        request: 0,
+        feeling: 0,
+        why: 0,
+        smalltalk: 0,
+        farewell: -1,
+        meta: 0,
+        default: 0,
+        question: 0
+      };
+
+      const NEGATIVE = new Set(["accusation", "challenge", "neglect", "rejection", "insult", "farewell"]);
+
+      const LABELS = [
+        ["道德绑架", /道德绑架/],
+        ["控制欲", /控制欲/],
+        ["自我中心", /自我中心/],
+        ["双标", /双标/],
+        ["甩锅", /甩锅/],
+        ["自私", /自私/],
+        ["敏感", /敏感|玻璃心/],
+        ["想太多", /想太多/],
+        ["虚伪", /虚伪/],
+        ["格局小", /格局小|心眼小/],
+        ["装", /装/]
+      ];
+
+      const TOPICS = [
+        [/群|大家|群里/, "群里的事，我不想再多说。"],
+        [/工作|项目|组织|活动|协会/, "组织里的事，做多做少，最后都成了理所应当。"],
+        [/朋友|真心|交心/, "朋友这两个字，不是谁都能担得起。"],
+        [/对象|感情|喜欢|恋爱/, "感情不是靠嘴上说。真要是足够强烈，人会主动表达。"],
+        [/家|父母|家里/, "家里的事，我不想拿出来说。"],
+        [/钱|请客|买单/, "钱的事小，态度的事大。"]
+      ];
+
+      const messagesEl = document.getElementById("messages");
+      const chatScroll = document.getElementById("chatScroll");
+      const typingEl = document.getElementById("typing");
+      const formEl = document.getElementById("form");
+      const inputEl = document.getElementById("input");
+      const sendBtn = document.getElementById("send");
+      const quickEl = document.getElementById("quick");
+      const presenceEl = document.getElementById("presence");
+      const mentalValueEl = document.getElementById("mentalValue");
+      const mentalMeterEl = document.getElementById("mentalMeter");
+      const essaySwitchEl = document.getElementById("essaySwitch");
+      const essayToggleEl = document.getElementById("essayToggle");
+      const resetBtn = document.getElementById("resetBtn");
+      const infoBtn = document.getElementById("infoBtn");
+      const minBtn = document.getElementById("minBtn");
+      const windowEl = document.getElementById("window");
+      const dockEl = document.getElementById("dock");
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const sheetClose = document.getElementById("sheetClose");
+
+      let lastRenderedDate = null;
+      let resetArmed = false;
+      let resetTimer = null;
+      let epoch = 0;
+
+      const makeState = () => ({
+        messages: [],
+        warmth: 0,
+        lastIntent: "",
+        sameIntentCount: 0,
+        repeatUsed: false,
+        turn: 0,
+        recent: [],
+        lastOpener: "",
+        essayMode: false,
+        busy: false
+      });
+
+      let state = makeState();
+
+      const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+      const pad = (value) => String(value).padStart(2, "0");
+
+      function detectIntent(raw) {
+        const t = raw.toLowerCase().replace(/\s+/g, "");
+
+        if (/(自杀|不想活|想死|活不下去|结束生命|伤害自己|想消失|撑不下去|活着没意思)/.test(t)) return "crisis";
+        if (/(你是ai|是不是ai|人工智能|机器人|语言模型|大模型|在演|演的|装出来)/i.test(t)) return "meta";
+        if (/(再见|拜拜|走了|睡了|晚安|下次聊|先这样|不聊了)/.test(t)) return "farewell";
+        if (/(对不起|抱歉|我错了|是我不好|别生气|原谅我)/.test(t)) return "apology";
+        if (/(谢谢|多谢|感谢|辛苦了|麻烦你了)/.test(t)) return "gratitude";
+        if (/(你是谁|你叫什么|介绍一下你|你是哪位)/.test(t)) return "identity";
+        if (/(你几岁|多大|哪里人|哪个地方|住哪|做什么工作|干什么工作)/.test(t)) return "bio";
+        if (/(还好吗|最近怎么样|最近还好|过得怎么样|累不累|你还好|最近如何)/.test(t)) return "care";
+        if (/(一起吃饭|吃饭吗|出来坐|见个面|聚聚|一起走|有空吗)/.test(t)) return "invite";
+        if (/(工作|项目|组织|活动|加班|忙不忙)/.test(t)) return "work";
+        if (/(我不理你|不想理你|别联系|不想联系|别来找我)/.test(t)) return "withdraw";
+        if (/^(随便(?!聊聊)|随你|无所谓|你开心就好)|随便你|都行|爱怎样怎样/.test(t)) return "dismiss";
+        if (/(都不喜欢你|讨厌你|没人喜欢你|不需要你|没人需要你|没人要你|你被踢|墙倒众人推)/.test(t)) return "rejection";
+        if (/(没叫你|没提到你|忘了你|不理我|不理你|冷落|忽视|没人理|没带你|不等你|不主动|踢出|排挤|孤立)/.test(t)) return "neglect";
+        if (/(傻|蠢|有病|神经病|自恋|玻璃心|虚伪|恶心|滚|闭嘴|戏精|白眼狼|装什么|别装|太装|你算老几)/.test(t)) return "insult";
+        if (/(自私|自我中心|双标|甩锅|控制欲|道德绑架|太过分|你做错|你不对|你有问题|你总是|又来了|你变了|失望|太敏感|想太多|有责任|你的责任|怪你|怨你|很冲|说话.{0,4}冲|不考虑.{0,6}感受|别人的感受|难以合作|很难合作|不满)/.test(t)) return "accusation";
+        if (/(凭什么|你做过什么|做了什么|功劳|贡献|能力|水平|资格|你行你上|不就)/.test(t)) return "challenge";
+        if (/(帮我|帮忙|能不能|可以吗|拜托|借我|替我|出个主意|你来)/.test(t)) return "request";
+        if (/(难过|伤心|孤独|孤单|寂寞|委屈|寒心|开心|高兴|想你了)/.test(t)) return "feeling";
+        if (/(为什么|怎么这样|为啥|什么意思)/.test(t)) return "why";
+        if (/(你说得对|说得对|有道理|确实|同意|没错|^是这样|就是这样|理解你|支持你)/.test(t)) return "agreement";
+        if (/(厉害|牛|优秀|佩服|认可|欣赏|你很强|了不起|格局|高见)/.test(t)) return "praise";
+        if (/^(你好|在吗|hi|hello|嗨|哈喽|早|晚上好|下午好|早上好)/i.test(t)) return "greeting";
+        if (/(天气|吃饭|周末|最近|今天|忙吗|在干嘛|干嘛呢|睡了吗)/.test(t)) return "smalltalk";
+        if (/[?？]|吗$|呢$|为了什么|什么意义|有什么意义|活着为什么/.test(raw)) return "question";
+        return "default";
+      }
+
+      function extractLabel(text) {
+        for (const [label, pattern] of LABELS) {
+          if (pattern.test(text)) return label;
+        }
+        return "";
+      }
+
+      function topicLead(text) {
+        for (const [pattern, line] of TOPICS) {
+          if (pattern.test(text)) return line;
+        }
+        return "";
+      }
+
+      function topicRawLine(intent, text) {
+        for (const rule of RAW_TOPIC) {
+          if (rule.intents.includes(intent) && rule.pattern.test(text)) return rule.line;
+        }
+        return "";
+      }
+
+      function fillTemplate(line, label) {
+        if (!line.includes("{label}")) return line;
+        if (!label) return null;
+        return line.replaceAll("{label}", label);
+      }
+
+      function pick(lines, label) {
+        const filled = lines
+          .map((line) => fillTemplate(line, label))
+          .filter((line) => Boolean(line));
+
+        if (!filled.length) return "";
+
+        const fresh = filled.filter((line) => !state.recent.includes(line));
+        let pool = fresh.length ? fresh : filled;
+
+        if (state.lastOpener && pool.length > 1) {
+          const alternate = pool.filter((line) => line.slice(0, 2) !== state.lastOpener);
+          if (alternate.length) pool = alternate;
+        }
+
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        state.recent.push(chosen);
+        if (state.recent.length > 10) state.recent.shift();
+        state.lastOpener = chosen.slice(0, 2);
+        return chosen;
+      }
+
+      function trackIntent(intent) {
+        if (intent === state.lastIntent) {
+          state.sameIntentCount += 1;
+        } else {
+          state.lastIntent = intent;
+          state.sameIntentCount = 1;
+          state.repeatUsed = false;
+        }
+        state.turn += 1;
+      }
+
+      function updateWarmth(intent) {
+        const delta = INTENT_DELTAS[intent] || 0;
+        state.warmth = clamp(state.warmth + delta, -4, 4);
+      }
+
+      function makeLongform(intent, label) {
+        const key = LONG_MAP[intent] || intent;
+        const rawSource = RAW_LONG[key] || RAW_LONG.general;
+        if (rawSource && rawSource.length && Math.random() < 0.58) {
+          const rawPool = rawSource.map((paragraphs) => paragraphs.join("\n\n"));
+          return pick(rawPool, label);
+        }
+        const source = LONG_PARAGRAPHS[key] || LONG_PARAGRAPHS.general;
+        const pool = source.map((paragraphs) => paragraphs.join("\n\n"));
+        return pick(pool, label);
+      }
+
+      function inputLength(raw) {
+        return raw.replace(/[\s，。！？、；：""''……—…,.!?;:()（）【】\[\]]/g, "").length;
+      }
+
+      function chooseLengthMode(intent, raw) {
+        if (LONG_TRIGGER.test(raw)) return "long";
+
+        const length = inputLength(raw);
+        let pLong;
+        if (length <= 8) pLong = 0.07;
+        else if (length <= 18) pLong = 0.17;
+        else if (length <= 35) pLong = 0.26;
+        else if (length <= 60) pLong = 0.40;
+        else pLong = 0.60;
+
+        if (["accusation", "challenge", "neglect", "rejection", "apology", "feeling", "why", "work", "request", "insult", "dismiss", "withdraw", "meta"].includes(intent)) {
+          pLong += 0.06;
+        }
+        if (["greeting", "identity", "bio", "invite", "farewell", "gratitude"].includes(intent)) {
+          pLong = 0;
+        }
+        if (intent === "smalltalk" && length <= 8) pLong = 0;
+        pLong = clamp(pLong, 0, 0.72);
+
+        if (Math.random() < pLong) return "long";
+
+        let pMedium;
+        if (length <= 8) pMedium = 0.20;
+        else if (length <= 18) pMedium = 0.42;
+        else if (length <= 35) pMedium = 0.55;
+        else if (length <= 60) pMedium = 0.50;
+        else pMedium = 0.35;
+
+        if (Math.random() < pMedium) return "medium";
+        return "short";
+      }
+
+      function respond(raw) {
+        const intent = detectIntent(raw);
+
+        if (intent === "crisis") {
+          return { role: "system", replies: [CRISIS_REPLY], mode: "system", intent };
+        }
+
+        trackIntent(intent);
+        updateWarmth(intent);
+
+        const label = extractLabel(raw);
+
+        // 纯小作文模式：非危机输入一律走一篇完整长文，不再进入短答/中答。
+        if (state.essayMode) {
+          const essay = makeLongform(intent, label);
+          if (essay) {
+            return { role: "jia", replies: [essay], mode: "long", essay: true, intent };
+          }
+        }
+
+        const lengthMode = chooseLengthMode(intent, raw);
+
+        if (lengthMode === "long") {
+          const text = makeLongform(intent, label);
+          if (text) {
+            return { role: "jia", replies: [text], mode: "long", intent };
+          }
+        }
+
+        let reply = "";
+        let canExtend = lengthMode === "medium";
+
+        if (NEGATIVE.has(intent) && state.sameIntentCount >= 2 && !state.repeatUsed) {
+          state.repeatUsed = true;
+          reply = pick(REPEATS);
+          canExtend = false;
+        } else if (NEGATIVE.has(intent) && state.warmth <= -2 && state.turn >= 3 && Math.random() < 0.36) {
+          reply = pick(COLD_EXITS);
+          canExtend = false;
+        } else if (lengthMode === "short" || lengthMode === "medium") {
+          const topicLine = topicRawLine(intent, raw);
+          const rawPool = RAW_SHORT[intent];
+          const rawChance = lengthMode === "short" ? 0.68 : 0.45;
+          if (topicLine && Math.random() < 0.80) {
+            reply = pick([topicLine], label);
+          } else if (rawPool && rawPool.length && Math.random() < rawChance) {
+            reply = pick(rawPool, label);
+          } else {
+            reply = pick(RESPONSES[intent] || RESPONSES.default, label);
+          }
+        } else {
+          reply = pick(RESPONSES[intent] || RESPONSES.default, label);
+        }
+
+        if (!reply) reply = pick(RESPONSES.default);
+
+        let hasLead = false;
+        if (canExtend && ["default", "why", "feeling"].includes(intent) && Math.random() < 0.46) {
+          const lead = topicLead(raw);
+          if (lead) {
+            reply = lead + "|" + reply;
+            hasLead = true;
+          }
+        }
+
+        if (canExtend && !hasLead && EXTENSIONS[intent] && Math.random() < 0.86) {
+          const extension = pick(EXTENSIONS[intent]);
+          if (extension) {
+            reply += "|" + extension;
+            if (Math.random() < 0.38) {
+              const secondExtension = pick(EXTENSIONS[intent]);
+              if (secondExtension && secondExtension !== extension) {
+                reply += " " + secondExtension;
+              }
+            }
+          }
+        }
+
+        if (canExtend && !hasLead && EXTENSIONS[intent] && reply.replace(/\|/g, " ").length < 70) {
+          let extra = pick(EXTENSIONS[intent]);
+          if (!extra || reply.includes(extra)) extra = pick(GENERIC_MEDIUM_TAILS);
+          if (extra && !reply.includes(extra)) reply += " " + extra;
+        }
+
+        if (canExtend && !hasLead && ["care", "praise", "agreement"].includes(intent) && state.warmth >= 2 && Math.random() < 0.12) {
+          const closer = pick(WARM_CLOSERS);
+          if (closer) reply += "|" + closer;
+        }
+
+        return {
+          role: "jia",
+          replies: reply.split("|").map((part) => part.trim()).filter(Boolean),
+          mode: lengthMode,
+          intent
+        };
+      }
+
+      const PROMPT_MAP = {
+        accusation: ["那你具体说说，我哪里有问题", "我不是来吵架的", "你每次都这样转移话题", "先别急着反驳"],
+        challenge: ["好，那你拿出具体的事", "你做了什么，说清楚", "别只问我资格", "那我们现在怎么解决"],
+        neglect: ["我确实没注意到", "你希望我怎么做", "别总把话憋着", "这件事到此为止吧"],
+        rejection: ["我没有这个意思", "你别把话都说死", "那你说我该怎么做", "先冷静一下"],
+        apology: ["我是认真的", "你到底想让我怎么补", "那以后怎么办", "先把话说清楚"],
+        praise: ["我是真心的", "你不用这么防备", "那你现在开心点了吗", "说说你最近的事"],
+        agreement: ["那我们就事论事", "你还有什么不满", "别绕回情绪", "接下来怎么办"],
+        feeling: ["你可以跟我说实话", "我不会笑你", "那你现在想做什么", "别一个人扛着"],
+        work: ["具体要做什么", "这事谁负责", "我帮你对接", "先把边界说清楚"],
+        request: ["具体要做什么", "我帮到哪一步", "先说清楚条件", "做不到怎么办"],
+        why: ["你别绕，正面回答", "那你觉得为什么", "具体是哪一步", "换个角度说"],
+        question: ["那你觉得呢", "别只反问我", "说点具体的", "你到底想说什么"],
+        insult: ["你没必要这么说话", "我不是来受气的", "先冷静", "到此为止吧"],
+        dismiss: ["我不是随便说说", "你能不能认真一点", "那你说怎么办", "别敷衍我"],
+        withdraw: ["我不是来逼你", "那先冷静", "你想清楚再说", "我不打扰了"],
+        farewell: ["先别走", "那下次再说", "你保重", "就到这儿吧"],
+        gratitude: ["不用谢", "你也不容易", "以后再说", "我记住了"],
+        care: ["我还好", "你呢", "别担心我", "说说你的事"],
+        smalltalk: ["最近怎么样", "你怎么看这件事", "别绕，直接说", "说点具体的"],
+        default: ["你最近到底怎么了", "我们能不能把话说清楚", "你为什么总是这样", "先说说你的事"]
+      };
+
+      function mentalState() {
+        const intent = state.lastIntent;
+        if (intent === "crisis") return { label: "退出角色", tone: "cold", level: 1 };
+        if (intent === "neglect" || intent === "rejection") return { label: "受伤", tone: "hurt", level: 2 };
+        if (intent === "feeling") return { label: "被戳中", tone: "hurt", level: 2 };
+        if (intent === "farewell" || intent === "withdraw") return { label: "准备退场", tone: "cold", level: 1 };
+        if (state.warmth <= -3) return { label: "寒心", tone: "cold", level: 1 };
+        if (intent === "accusation" || intent === "challenge" || intent === "insult") return { label: "戒备", tone: "guard", level: 3 };
+        if (intent === "apology") return { label: "没给台阶", tone: "guard", level: 2 };
+        if (intent === "praise" || intent === "agreement") {
+          return { label: state.warmth >= 1 ? "受用但怀疑" : "表面受用", tone: "warm", level: 3 };
+        }
+        if (state.essayMode) return { label: "长篇防御", tone: "guard", level: 3 };
+        if (state.warmth >= 2) return { label: "勉强缓和", tone: "warm", level: 4 };
+        if (state.warmth <= -1) return { label: "防御拉满", tone: "guard", level: 2 };
+        return { label: "嘴硬", tone: "guard", level: 3 };
+      }
+
+      function renderMental() {
+        const mental = mentalState();
+        mentalValueEl.textContent = mental.label;
+        mentalValueEl.dataset.tone = mental.tone;
+        mentalMeterEl.dataset.tone = mental.tone;
+        const bars = [];
+        for (let index = 0; index < 5; index += 1) {
+          const bar = document.createElement("i");
+          if (index < mental.level) bar.className = "on";
+          bars.push(bar);
+        }
+        mentalMeterEl.replaceChildren(...bars);
+      }
+
+      function lastUserText() {
+        for (let index = state.messages.length - 1; index >= 0; index -= 1) {
+          if (state.messages[index].role === "user") return state.messages[index].text;
+        }
+        return "";
+      }
+
+      function buildPrompts(raw, intent, mode) {
+        let list = [...(PROMPT_MAP[intent] || PROMPT_MAP.default)];
+
+        if (state.essayMode) {
+          list.unshift("先别写小作文，说重点", "这段太长了，挑重点");
+        } else if (mode === "long") {
+          list.unshift("这段太长了，说重点");
+        }
+
+        if (raw) {
+          if (/(工作|组织|协会|队服|对接)/.test(raw)) list.unshift("这事具体谁负责");
+          if (/(没人|忽略|不理|冷落|没叫)/.test(raw)) list.unshift("你希望我怎么做");
+          if (/(道歉|对不起)/.test(raw)) list.unshift("你到底想让我怎么补");
+          if (/(为什么|凭什么|怎么)/.test(raw)) list.unshift("别绕，正面回答");
+          if (/(小作文|展开|完整|详细)/.test(raw)) list.unshift("先别写长文，说重点");
+        }
+
+        const unique = [...new Set(list.filter(Boolean))];
+        for (const fallback of PROMPT_MAP.default) {
+          if (unique.length >= 4) break;
+          if (!unique.includes(fallback)) unique.push(fallback);
+        }
+        return unique.slice(0, 4);
+      }
+
+      function renderQuickPrompts(raw = lastUserText(), intent = state.lastIntent, mode = "short") {
+        const prompts = buildPrompts(raw, intent, mode);
+        const buttons = prompts.map((text) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "chip";
+          button.textContent = text;
+          return button;
+        });
+        quickEl.replaceChildren(...buttons);
+      }
+
+      function syncEssayUI() {
+        essayToggleEl.checked = state.essayMode;
+        essaySwitchEl.classList.toggle("is-on", state.essayMode);
+        essayToggleEl.setAttribute("aria-checked", String(state.essayMode));
+        inputEl.placeholder = state.essayMode
+          ? "纯小作文模式已开启，说点什么……"
+          : "说点什么，看看他怎么接……";
+      }
+
+      function setEssayMode(enabled, options = {}) {
+        state.essayMode = Boolean(enabled);
+        syncEssayUI();
+        renderMental();
+        renderQuickPrompts(lastUserText(), state.lastIntent, state.essayMode ? "long" : "short");
+        if (options.save !== false) persist();
+      }
+
+      function dateKey(ts) {
+        const d = new Date(ts);
+        return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      }
+
+      function dateLabel(ts) {
+        const d = new Date(ts);
+        const now = new Date();
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const target = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        const diff = Math.round((start - target) / 86400000);
+
+        if (diff === 0) return "今天";
+        if (diff === 1) return "昨天";
+        if (diff > 1 && diff < 7) return `${diff} 天前`;
+        return `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+      }
+
+      function makeDateDivider(ts) {
+        const wrap = document.createElement("div");
+        wrap.className = "date-divider";
+        const span = document.createElement("span");
+        span.textContent = dateLabel(ts);
+        wrap.appendChild(span);
+        return wrap;
+      }
+
+      function appendRichText(el, text) {
+        const parts = text.split(/(\[(?:偷笑|旺柴|破涕为笑)\])/g);
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\[(?:偷笑|旺柴|破涕为笑)\]$/.test(part)) {
+            const token = document.createElement("span");
+            token.className = "emoji-token";
+            token.textContent = part.slice(1, -1);
+            token.title = part;
+            el.appendChild(token);
+          } else {
+            el.appendChild(document.createTextNode(part));
+          }
+        }
+      }
+
+      function renderMessage(item, previous, animate = true) {
+        const row = document.createElement("div");
+        row.className = `message ${item.role}`;
+        if (!animate) row.style.animation = "none";
+
+        if (item.role === "system") {
+          const card = document.createElement("div");
+          card.className = "system-card";
+          const title = document.createElement("strong");
+          title.textContent = "先停一下";
+          card.appendChild(title);
+          card.appendChild(document.createTextNode(item.text));
+          row.appendChild(card);
+          return row;
+        }
+
+        if (item.role === "jia") {
+          const recentJia = previous && previous.role === "jia" && (item.ts - previous.ts) < 5 * 60 * 1000;
+          if (recentJia) {
+            const spacer = document.createElement("div");
+            spacer.className = "avatar-spacer";
+            spacer.setAttribute("aria-hidden", "true");
+            row.appendChild(spacer);
+          } else {
+            const avatar = document.createElement("div");
+            avatar.className = "msg-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.textContent = "贾";
+            row.appendChild(avatar);
+          }
+        }
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        if (item.text.length > 120) bubble.classList.add("long");
+        bubble.title = new Date(item.ts).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+        appendRichText(bubble, item.text);
+        row.appendChild(bubble);
+        return row;
+      }
+
+      function maybeAddDateDivider(ts) {
+        const key = dateKey(ts);
+        if (key !== lastRenderedDate) {
+          lastRenderedDate = key;
+          messagesEl.appendChild(makeDateDivider(ts));
+        }
+      }
+
+      function scrollToEnd(smooth = true) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        chatScroll.scrollTo({
+          top: chatScroll.scrollHeight,
+          behavior: smooth && !reduced ? "smooth" : "auto"
+        });
+      }
+
+      function scrollMessageToTop(node, smooth = true) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const top = node.getBoundingClientRect().top - chatScroll.getBoundingClientRect().top + chatScroll.scrollTop - 8;
+        chatScroll.scrollTo({
+          top: Math.max(0, top),
+          behavior: smooth && !reduced ? "smooth" : "auto"
+        });
+      }
+
+      function persist() {
+        try {
+          const payload = {
+            messages: state.messages.slice(-MAX_MESSAGES),
+            warmth: state.warmth,
+            lastIntent: state.lastIntent,
+            sameIntentCount: state.sameIntentCount,
+            turn: state.turn,
+            essayMode: state.essayMode,
+            savedAt: Date.now()
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (error) {
+          /* A file:// context may deny storage; the conversation still works in memory. */
+        }
+      }
+
+      function appendMessage(role, text, options = {}) {
+        const item = {
+          role,
+          text,
+          ts: Date.now()
+        };
+        const previous = state.messages[state.messages.length - 1];
+        state.messages.push(item);
+        if (state.messages.length > MAX_MESSAGES) state.messages.shift();
+
+        maybeAddDateDivider(item.ts);
+        const node = renderMessage(item, previous, options.animate !== false);
+        messagesEl.appendChild(node);
+
+        if (options.save !== false) persist();
+
+        if (role === "jia" && text.length > 120) {
+          requestAnimationFrame(() => scrollMessageToTop(node, options.smooth !== false));
+        } else {
+          scrollToEnd(options.smooth !== false);
+        }
+      }
+
+      function seedConversation() {
+        const line = pick(OPENERS);
+
+        line.split("|").forEach((part) => {
+          if (part.trim()) appendMessage("jia", part.trim(), { save: false, smooth: false });
+        });
+
+        persist();
+        requestAnimationFrame(() => scrollToEnd(false));
+      }
+
+      function renderAll() {
+        messagesEl.replaceChildren();
+        lastRenderedDate = null;
+
+        state.messages.forEach((item, index) => {
+          maybeAddDateDivider(item.ts);
+          messagesEl.appendChild(renderMessage(item, state.messages[index - 1], false));
+        });
+
+        requestAnimationFrame(() => scrollToEnd(false));
+      }
+
+      function restoreConversation() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const saved = JSON.parse(raw);
+          if (!saved || !Array.isArray(saved.messages) || !saved.messages.length) return false;
+
+          const restored = saved.messages
+            .filter((item) => item && ["jia", "user", "system"].includes(item.role) && typeof item.text === "string")
+            .map((item) => ({
+              role: item.role,
+              text: item.text.slice(0, 500),
+              ts: Number.isFinite(item.ts) ? item.ts : Date.now()
+            }))
+            .slice(-MAX_MESSAGES);
+
+          if (!restored.length) return false;
+
+          state.messages = restored;
+          state.warmth = clamp(Number.isFinite(saved.warmth) ? saved.warmth : 0, -4, 4);
+          state.lastIntent = typeof saved.lastIntent === "string" ? saved.lastIntent : "";
+          state.sameIntentCount = Number.isFinite(saved.sameIntentCount) ? saved.sameIntentCount : 0;
+          state.turn = Number.isFinite(saved.turn) ? saved.turn : restored.length;
+          state.essayMode = Boolean(saved.essayMode);
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function setBusy(busy) {
+        state.busy = busy;
+        sendBtn.disabled = busy;
+        presenceEl.textContent = busy ? "正在斟酌措辞…" : "在线 · 境界不详";
+        presenceEl.classList.toggle("busy", busy);
+        quickEl.querySelectorAll(".chip").forEach((chip) => {
+          chip.disabled = busy;
+        });
+      }
+
+      const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      function showTyping(show) {
+        typingEl.hidden = !show;
+        if (show) scrollToEnd();
+      }
+
+      function typingDelay(text) {
+        return clamp(420 + text.length * 11, 560, 1800);
+      }
+
+      async function sendText(raw) {
+        const text = raw.trim();
+        if (!text || state.busy) return;
+
+        const myEpoch = epoch;
+        setBusy(true);
+        appendMessage("user", text);
+        inputEl.value = "";
+        autoGrow();
+        persist();
+
+        await delay(260);
+        if (myEpoch !== epoch) return;
+
+        const result = respond(text);
+
+        for (let index = 0; index < result.replies.length; index += 1) {
+          if (myEpoch !== epoch) return;
+          const part = result.replies[index];
+          showTyping(true);
+          await delay(typingDelay(part));
+          if (myEpoch !== epoch) return;
+          showTyping(false);
+          appendMessage(result.role, part);
+          if (index < result.replies.length - 1) await delay(380);
+        }
+
+        if (myEpoch === epoch) {
+          setBusy(false);
+          renderMental();
+          renderQuickPrompts(text, result.intent || detectIntent(text), result.mode || "short");
+          persist();
+          inputEl.focus();
+        }
+      }
+
+      function autoGrow() {
+        inputEl.style.height = "auto";
+        inputEl.style.height = `${Math.min(inputEl.scrollHeight, 92)}px`;
+      }
+
+      function resetResetButton() {
+        resetArmed = false;
+        resetBtn.classList.remove("armed");
+        resetBtn.title = "清空对话";
+        resetBtn.setAttribute("aria-label", "清空对话");
+        if (resetTimer) {
+          clearTimeout(resetTimer);
+          resetTimer = null;
+        }
+      }
+
+      function clearConversation() {
+        epoch += 1;
+        const essayMode = state.essayMode;
+        state = makeState();
+        state.essayMode = essayMode;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          /* ignore storage errors */
+        }
+        messagesEl.replaceChildren();
+        lastRenderedDate = null;
+        typingEl.hidden = true;
+        setBusy(false);
+        resetResetButton();
+        seedConversation();
+        syncEssayUI();
+        renderMental();
+        renderQuickPrompts("", "", "short");
+        inputEl.value = "";
+        autoGrow();
+        inputEl.focus();
+      }
+
+      function openSheet() {
+        sheetBackdrop.hidden = false;
+        requestAnimationFrame(() => sheetClose.focus());
+      }
+
+      function closeSheet() {
+        sheetBackdrop.hidden = true;
+        infoBtn.focus();
+      }
+
+      function minimizeWindow() {
+        windowEl.classList.add("minimized");
+        dockEl.hidden = false;
+        requestAnimationFrame(() => dockEl.focus());
+      }
+
+      function restoreWindow() {
+        windowEl.classList.remove("minimized");
+        dockEl.hidden = true;
+        inputEl.focus();
+      }
+
+      formEl.addEventListener("submit", (event) => {
+        event.preventDefault();
+        sendText(inputEl.value);
+      });
+
+      inputEl.addEventListener("input", autoGrow);
+
+      inputEl.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+          event.preventDefault();
+          formEl.requestSubmit();
+        }
+      });
+
+      quickEl.addEventListener("click", (event) => {
+        const chip = event.target.closest(".chip");
+        if (!chip || chip.disabled) return;
+        sendText(chip.textContent);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.classList.add("armed");
+          resetBtn.title = "再点一次清空";
+          resetBtn.setAttribute("aria-label", "再点一次清空对话");
+          resetTimer = setTimeout(resetResetButton, 2600);
+          return;
+        }
+        clearConversation();
+      });
+
+      infoBtn.addEventListener("click", openSheet);
+      sheetClose.addEventListener("click", closeSheet);
+      sheetBackdrop.addEventListener("click", (event) => {
+        if (event.target === sheetBackdrop) closeSheet();
+      });
+
+      minBtn.addEventListener("click", minimizeWindow);
+      dockEl.addEventListener("click", restoreWindow);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (!sheetBackdrop.hidden) {
+            closeSheet();
+          } else if (!dockEl.hidden) {
+            restoreWindow();
+          }
+        }
+      });
+
+      essayToggleEl.addEventListener("change", () => setEssayMode(essayToggleEl.checked));
+
+      if (restoreConversation()) {
+        syncEssayUI();
+        renderAll();
+        renderMental();
+        renderQuickPrompts();
+      } else {
+        syncEssayUI();
+        seedConversation();
+        renderMental();
+        renderQuickPrompts("", "", "short");
+      }
+
+      requestAnimationFrame(() => {
+        autoGrow();
+        inputEl.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
