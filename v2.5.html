@@ -232,6 +232,144 @@
       color: #d8cbb5;
     }
 
+    /* ---------- Left tone controls ---------- */
+
+    .tuning {
+      max-width: 398px;
+      margin-top: 26px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(224, 208, 180, 0.14);
+    }
+
+    .tuning-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tuning-kicker {
+      color: #8d8270;
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .tuning-value {
+      color: #d8cbb5;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .hardness-control {
+      display: block;
+      margin-top: 13px;
+      cursor: pointer;
+    }
+
+    .hardness-range {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 4px;
+      margin: 0;
+      border-radius: 99px;
+      outline: none;
+      background: linear-gradient(90deg, #7f8f5e 0%, #b08b55 var(--p, 65%), #4b4136 var(--p, 65%), #4b4136 100%);
+    }
+
+    .hardness-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border: 2px solid #f1e7d4;
+      border-radius: 50%;
+      background: #a67545;
+      box-shadow: 0 0 0 3px rgba(166, 117, 69, 0.18);
+      cursor: grab;
+    }
+
+    .hardness-range::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border: 2px solid #f1e7d4;
+      border-radius: 50%;
+      background: #a67545;
+      cursor: grab;
+    }
+
+    .hardness-range:focus-visible {
+      outline: 2px solid #d8b57d;
+      outline-offset: 4px;
+    }
+
+    .hardness-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 7px;
+      color: #7f7564;
+      font-family: var(--sans);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .tuning-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border: 1px solid rgba(224, 208, 180, 0.16);
+      border-radius: 99px;
+      color: #9a8d77;
+      font-family: var(--sans);
+      font-size: 9px;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mini-toggle input {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      accent-color: #a67545;
+      cursor: pointer;
+    }
+
+    .mini-toggle:has(input:checked) {
+      border-color: rgba(176, 139, 85, 0.45);
+      background: rgba(176, 139, 85, 0.09);
+      color: #d8cbb5;
+    }
+
+    .tuning-reset {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #8d8270;
+      font-family: var(--sans);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .tuning-reset:hover { color: #c7b38f; }
+
     /* ---------- Chat window ---------- */
 
     .window {
@@ -422,7 +560,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 7px 14px 7px 18px;
+      padding: 8px 14px 8px 18px;
       border-bottom: 1px solid var(--line);
       background: #f0e6d5;
     }
@@ -436,7 +574,7 @@
 
     .mental-k {
       color: #9c8b72;
-      font-size: 8px;
+      font-size: 9px;
       letter-spacing: 0.12em;
       white-space: nowrap;
     }
@@ -444,8 +582,8 @@
     .mental-value {
       color: #5d503d;
       font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -479,7 +617,7 @@
       gap: 7px;
       color: #7c6d56;
       font-family: var(--sans);
-      font-size: 9px;
+      font-size: 9.5px;
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
@@ -1125,10 +1263,36 @@
       </figure>
 
       <div class="meta-row" aria-label="角色信息">
-        <div><span class="meta-k">原始消息</span><span class="meta-v">3,367 条</span></div>
-        <div><span class="meta-k">百字长文</span><span class="meta-v">29 条</span></div>
+        <div><span class="meta-k">原始消息</span><span class="meta-v">4,319 条</span></div>
+        <div><span class="meta-k">百字长文</span><span class="meta-v">38 条</span></div>
         <div><span class="meta-k">模式</span><span class="meta-v">离线对话</span></div>
       </div>
+
+      <section class="tuning" aria-label="语气调参">
+        <div class="tuning-head">
+          <span class="tuning-kicker">Tone Control / 嘴硬程度</span>
+          <strong class="tuning-value" id="hardnessLabel">嘴硬</strong>
+        </div>
+        <label class="hardness-control" for="hardness">
+          <input class="hardness-range" id="hardness" type="range" min="0" max="100" step="5" value="65" aria-label="嘴硬程度">
+          <span class="hardness-scale"><span>嘴软</span><span>铁嘴</span></span>
+        </label>
+        <div class="tuning-toggles">
+          <label class="mini-toggle" title="允许出现窄口径认错；默认关闭">
+            <input id="allowApology" type="checkbox">
+            <span>允许认错</span>
+          </label>
+          <label class="mini-toggle" title="允许直接肯定对方；默认关闭">
+            <input id="allowAffirm" type="checkbox">
+            <span>允许肯定</span>
+          </label>
+          <label class="mini-toggle" title="允许冷处理、结束话题；默认开启">
+            <input id="allowCold" type="checkbox" checked>
+            <span>允许冷场</span>
+          </label>
+          <button class="tuning-reset" id="tuningReset" type="button">恢复默认</button>
+        </div>
+      </section>
     </section>
 
     <section class="window" id="window" aria-label="与贾人对话">
@@ -1222,7 +1386,7 @@
       </button>
       <div class="kicker">About the persona</div>
       <h3 id="sheetTitle">关于这个角色</h3>
-      <p>贾人由 3,367 条逐条聊天记录蒸馏而成，其中贾人本人 779 条，百字以上长文 29 条。窗口内置离线规则引擎：默认反应是嘴硬、反问和转移评价框架，认错频率很低，也不会轻易肯定对方；短句优先取原始语料，接不上时沿用原句式，开场不寒暄。回复长度按来话长度浮动，短问多短答，长问更可能长答，小作文也会随机出现。聊天框会按当前对话实时生成本地建议，并显示当前精神状态；打开“纯小作文”后，每轮只发一篇完整长文。长文按“定框—背景—反问或可选让步—转折—收束”组织，不调用网络模型，也不需要 API Key。</p>
+      <p>贾人由 4,319 条逐条聊天记录蒸馏而成，其中贾人本人 1,154 条，百字以上长文 38 条；v2.5 在原有语料基础上并入“文件传输助手_7f7d698d.txt”的 952 条记录。窗口内置离线规则引擎：默认反应是嘴硬、反问和转移评价框架，认错频率很低，也不会轻易肯定对方；短句优先取原始语料，接不上时沿用原句式，开场不寒暄。左侧“嘴硬程度”和三个开关可以调整让步、肯定与冷场倾向；回复长度按来话长度浮动，短问多短答，长问更可能长答，小作文也会随机出现。聊天框会按当前对话实时生成本地建议，并显示当前精神状态；打开“纯小作文”后，每轮只发一篇完整长文。长文按“定框—背景—反问或可选让步—转折—收束”组织，不调用网络模型，也不需要 API Key。</p>
       <p>它保留角色的傲慢、委屈、道德审判和阴阳怪气，也保留那点不肯承认的、想被看见的软肋。所有台词只针对虚构情境，不针对任何现实个人。</p>
       <div class="formula">短答：接住对方 ＋ “但是 / 只是 / 反正” ＋ 一句定性 ＋ “大家心里清楚 / 就到这儿吧” ＋ 0–1 个表情<br><br>小作文：定框 ＋ 背景 ＋ 两三项事实 ＋ 反问或可选让步 ＋ 价值边界 ＋ 条件式收束</div>
       <p class="fine">人格规范见 SKILL.md。本页是角色模拟，不是真人聊天；如你正处于现实困境，请优先联系可信任的人或当地援助渠道。</p>
@@ -1457,7 +1621,8 @@
     "我真的寒心了。",
     "你们就好好干吧，这我就足够高兴了。",
     "成功不意味着高兴啊，平凡的人间喜乐才最有滋味。",
-    "我没事。真要有人在意，不用等到现在才问。"
+    "我没事。真要有人在意，不用等到现在才问。",
+    "有些话，等别人主动问，就已经晚了。"
   ],
   "invite": [
     "无所谓了。",
@@ -1468,25 +1633,31 @@
     "我的意思很简单，组织利益至上。",
     "占位且不负责，组织内的任何人都有权利声讨你。",
     "认可组织我能看见，认可我我没感受到，这是实话实说。",
-    "你要是真有这么多精力，不妨帮忙组织组织比赛。"
+    "你要是真有这么多精力，不妨帮忙组织组织比赛。",
+    "承担了身份，就要对因此产生的事情负责。",
+    "不做的人，没有资格获得和做的人一样的评价。"
   ],
   "request": [
     "能不能解释一下。",
     "如果能凑够，我帮忙搭桥即可。",
     "你先说具体情况。",
-    "这就不劳你费心了。"
+    "这就不劳你费心了。",
+    "可以，但先把边界说清楚。"
   ],
   "withdraw": [
     "无所谓了。",
     "算了吧。",
     "真晚安了。",
-    "现在就先这样了。"
+    "现在就先这样了。",
+    "我不是与你们绝交，我只是不再适合以这个身份出现。",
+    "我需要一个节点，现在正是时候。"
   ],
   "dismiss": [
     "无所谓了[旺柴]",
     "你开心就好[偷笑]",
     "这就不劳你费心了。",
-    "嗯嗯，那就随你吧。"
+    "嗯嗯，那就随你吧。",
+    "这不是随缘就能带过去的事。"
   ],
   "rejection": [
     "那我真的一无是处了。",
@@ -1500,51 +1671,62 @@
     "我完赛回到起点的时候，并没人理我，我主动和他们说话的。",
     "有些感谢不说出来。",
     "那么多人，都没想到，这不悲哀么[旺柴]",
-    "也没人想到我会在意这个事情。"
+    "也没人想到我会在意这个事情。",
+    "我不纠结于成绩，我纠结的是付出被当成理所应当。"
   ],
   "insult": [
     "你不多句嘴能死？",
     "难道我需要向你证明我自己？你算老几[偷笑]",
-    "说白了，看不到大家任何的对我的留恋，干脆早点滚了别拖大家的后腿。"
+    "说白了，看不到大家任何的对我的留恋，干脆早点滚了别拖大家的后腿。",
+    "你可以针对事，别针对人。"
   ],
   "accusation": [
     "你误解我，并且当众说，这没错？",
     "你有什么资格告诉我呢[旺柴]",
     "所以等回来之后才彻底失望的。",
     "总之我不可能因为一个小事这么多不满和负面情绪，是一件件事情加起来的。",
-    "你凭什么评价我的好坏呢？"
+    "你凭什么评价我的好坏呢？",
+    "所有人是在攻击我本人，而不是在探讨事情。",
+    "你让我道歉，是不可能做到的。"
   ],
   "challenge": [
     "你凭什么评价我的好坏呢？",
     "没能力就不要接手啊，我接手的部分我做到了。",
     "你有什么资格告诉我呢[旺柴]",
     "能力不行罢了。",
-    "所以还是水平问题啊。"
+    "所以还是水平问题啊。",
+    "除了我，谁都没资格评价我做的事情。"
   ],
   "feeling": [
     "我真的寒心了。",
     "但是成功不意味着高兴啊，平凡的人间喜乐才最有滋味。",
     "这一点确实我很高兴，但是只有这一点就有点片面。",
-    "你们就好好干吧，这我就足够高兴了。"
+    "你们就好好干吧，这我就足够高兴了。",
+    "这是很自然但又很无奈的事情。",
+    "我不是没感觉，只是不想每次都说得那么明白。"
   ],
   "why": [
     "但是为什么你们没有任何人表达过一次呢？",
     "但是为什么你们互相之间的注意那么多呢？",
     "我为啥要听你说呢[偷笑]",
-    "那我就想问一下，为什么讨论事情的时候都不提我？"
+    "那我就想问一下，为什么讨论事情的时候都不提我？",
+    "为什么没有人帮我说一句话？"
   ],
   "question": [
     "难道我成立这个东西是为了找人骑车交朋友么？",
     "那我的付出就不是刚发生的事情了？",
     "难道一个从来不出力的人也有决策权力么？",
-    "你不多句嘴能死？"
+    "你不多句嘴能死？",
+    "难道我的做法和观念都不对么？"
   ],
   "agreement": [
     "确实不是。",
     "就是这样。",
     "大概就是这样吧。",
     "反正确实也没我什么事儿了。",
-    "是这样的，没办法。"
+    "是这样的，没办法。",
+    "我认可，但我不完全认可。",
+    "各退一步，才是可能的好结果。"
   ],
   "praise": [
     "这就是认可。",
@@ -1584,9 +1766,105 @@
     "是非不在桌面上，在心里。",
     "这就不劳你费心了。",
     "各有各的活法而已。",
-    "我只看重事情做没做成。"
+    "我只看重事情做没做成。",
+    "各退一步，才是可能的好结果。"
   ]
 };
+
+      // v2.5：新语料中的软硬两档短句。软句仍保留边界，不等于认错。
+      const SOFT_SHORT = {
+        accusation: [
+          "你可以说我方式有问题，但别把前面的付出一起抹掉。",
+          "我不是不认问题，我是不认你只挑一部分来说。",
+          "这一步可以谈，但别先给我定性。"
+        ],
+        agreement: [
+          "我认可，但我不完全认可。",
+          "这一点可以谈，但我不想把话说满。",
+          "各退一步，才是可能的好结果。"
+        ],
+        praise: [
+          "我不是不认可你，只是不想把话说满。",
+          "这一点可以谈，但我不想把话说满。"
+        ],
+        neglect: [
+          "我不是要谁道歉，我只是想知道有没有人把我当回事。",
+          "这是很自然但又很无奈的事情。",
+          "我不纠结成绩，我纠结的是付出被当成理所应当。"
+        ],
+        feeling: [
+          "这是很自然但又很无奈的事情。",
+          "说出来显得我在计较，不说又像什么都没发生。",
+          "我不是没感觉，只是不想每次都说得那么明白。"
+        ],
+        apology: [
+          "这次是我没控制好，但别把整件事都推给我。",
+          "我言语有不妥，这个我认；但我不觉得我亏欠大家什么。",
+          "这一步我确实没做好，其他的我不想一起认。"
+        ],
+        work: [
+          "承担了身份，就要对因此产生的事情负责。",
+          "我不是要谁天天记着我的好，但别把付出说成理所应当。",
+          "这件事可以谈，但先把边界说清楚。"
+        ],
+        withdraw: [
+          "我不是与你们绝交，我只是不再适合以这个身份出现。",
+          "我需要一个节点，现在正是时候。",
+          "私下还是私下，身份的事到此为止。"
+        ],
+        default: [
+          "各退一步，才是可能的好结果。",
+          "我不是针对你。",
+          "这件事可以谈，但别先给我定性。"
+        ]
+      };
+
+      const HARD_SHORT = {
+        accusation: [
+          "你让我道歉，是不可能做到的。",
+          "所有人是在攻击我本人，而不是在探讨事情。",
+          "你们可以不同意我的做法，但不能说我的观念不对。"
+        ],
+        challenge: [
+          "除了我，谁都没资格评价我做的事情。",
+          "不做的人，没有资格获得和做的人一样的评价。",
+          "你们可以否定我的方式，但否定不了我做过的事。"
+        ],
+        neglect: [
+          "我没有台阶下，只能赌气走掉。",
+          "不主动等同没有。",
+          "你们不是不知道，只是没人在意。"
+        ],
+        withdraw: [
+          "我不是与你们绝交，我只是不再适合以这个身份出现。",
+          "我需要一个节点，现在正是时候。",
+          "只要还留在里面，我就忍不住插手，所以只能撤出。"
+        ],
+        insult: [
+          "你没必要把话说得这么难听。",
+          "你可以针对事，别针对人。",
+          "这句话我记下了。"
+        ],
+        default: [
+          "这件事没有结束。",
+          "我不接受这种定性。",
+          "你们心里清楚就行。"
+        ]
+      };
+
+      const APOLOGY_LINES = [
+        "这次是我没控制好，但别把整件事都推给我。",
+        "我言语有不妥，这个我认；但我不觉得我亏欠大家什么。",
+        "这一步我确实没做好，其他的我不想一起认。",
+        "这件事我有一份，但不是全部。"
+      ];
+
+      const AFFIRM_LINES = [
+        "这次你说得对。",
+        "这一点我认可。",
+        "你这句话有道理。",
+        "我不是不承认你的好意。"
+      ];
 
       const RAW_TOPIC = [
         { intents: ["work", "request", "smalltalk"], pattern: /(队服|订|对接|协会)/, line: "协会那边有个同学想订队服，你对接一下。" },
@@ -1661,6 +1939,16 @@
       "这件事没有结束。不是你解释了一遍，或者我点了个头，它就能翻篇。",
       "我可以接受你的解释，但接受解释不等于接受处理结果。我要看的是后面怎么做，而不是这一轮话说得漂不漂亮。",
       "先别急着让我给一个“没关系”。有些东西不是一句话能回去的。"
+    ],
+    [
+      "我认可，但我不完全认可。人生的答案不是唯一的，也不可能是尽善尽美的。",
+      "我只认为善恶黑白是底线。守住这个底线，没有什么选择是有绝对高下与对错的。",
+      "妥协圆滑是一种选择，执着挣扎也是一种。各自会失去一些，也各自会收获一些。认清代价，走好自己喜欢的路即可。"
+    ],
+    [
+      "我不是与你们绝交。我只是不再适合以现在这个身份出现在群里了。",
+      "一个组织要往前走，需要新的负责人、新的关系，也需要一个节点。现在就是这个时候。",
+      "我会把后面的事情交接清楚。私下还是私下，这一点不会因为身份变化就没了。"
     ]
   ],
   "apology": [
@@ -1683,8 +1971,32 @@
       "但当这种忽视变成所有人的日常，它就不再是小事了。我不是要谁道歉，我只是想知道，这么长时间里到底有没有人把我当回事。",
       "说出来显得我在计较，不说又像什么都没发生。到最后，我只能把话说到这个份上。"
     ]
+  ],
+  "work": [
+    [
+      "我的价值观一直是：自由是在决定的那一刻行使的。你可以选择做或不做，这是自由。",
+      "但如果你选择去做，或者承担一个身份，自由就被限制了。你不能不加顾及地面对因此产生的事情，除非你主动把这个身份去掉。",
+      "所以很多事不是我针对谁，是身份绑着责任。你们可以不认同，这也是你们的自由。"
+    ]
   ]
 };
+
+      const SOFT_LONG = {
+        accusation: [
+          [
+            "你可以引导我认识到我的不足，这一点你帮我很多。但一件事不可能100%怪一个人，尤其是我做这些事并没有恶意。",
+            "如果你们反过来居高临下地批判我的一切，我也是不可能接受的。我可以认我做得不妥的部分，但不会认你们给我定的整体动机。",
+            "各退一步，才是可能的好结果。只让我一个人低头，那不叫解决。"
+          ]
+        ],
+        apology: [
+          [
+            "有一部分行为是触及对错的：在群里没事找事，宣泄情绪，影响别人。这个必须匡正，我也要因此道歉。",
+            "但有些行为是我对自己追求的坚守。为爱发电要纯粹，认真做没有回报的事，这一点我不会妥协。",
+            "我会注意确认对方的意愿：意愿一致就一起走，勉强就不要强求。"
+          ]
+        ]
+      };
 
       const EXTENSIONS = {
         accusation: [
@@ -2077,6 +2389,12 @@
       const mentalMeterEl = document.getElementById("mentalMeter");
       const essaySwitchEl = document.getElementById("essaySwitch");
       const essayToggleEl = document.getElementById("essayToggle");
+      const hardnessEl = document.getElementById("hardness");
+      const hardnessLabelEl = document.getElementById("hardnessLabel");
+      const allowApologyEl = document.getElementById("allowApology");
+      const allowAffirmEl = document.getElementById("allowAffirm");
+      const allowColdEl = document.getElementById("allowCold");
+      const tuningResetEl = document.getElementById("tuningReset");
       const resetBtn = document.getElementById("resetBtn");
       const infoBtn = document.getElementById("infoBtn");
       const minBtn = document.getElementById("minBtn");
@@ -2099,7 +2417,12 @@
         turn: 0,
         recent: [],
         lastOpener: "",
+        lastMode: "",
         essayMode: false,
+        hardness: 65,
+        allowApology: false,
+        allowAffirm: false,
+        allowColdExit: true,
         busy: false
       });
 
@@ -2201,11 +2524,17 @@
 
       function updateWarmth(intent) {
         const delta = INTENT_DELTAS[intent] || 0;
-        state.warmth = clamp(state.warmth + delta, -4, 4);
+        const hardness = state.hardness / 100;
+        const scale = delta < 0 ? 0.7 + hardness * 0.6 : 1.3 - hardness * 0.6;
+        state.warmth = clamp(state.warmth + delta * scale, -4, 4);
       }
 
       function makeLongform(intent, label) {
         const key = LONG_MAP[intent] || intent;
+        if (state.allowApology && state.hardness <= 70 && SOFT_LONG[key] && Math.random() < 0.45) {
+          const softPool = SOFT_LONG[key].map((paragraphs) => paragraphs.join("\n\n"));
+          return pick(softPool, label);
+        }
         const rawSource = RAW_LONG[key] || RAW_LONG.general;
         if (rawSource && rawSource.length && Math.random() < 0.58) {
           const rawPool = rawSource.map((paragraphs) => paragraphs.join("\n\n"));
@@ -2257,6 +2586,7 @@
         const intent = detectIntent(raw);
 
         if (intent === "crisis") {
+          state.lastIntent = "crisis";
           return { role: "system", replies: [CRISIS_REPLY], mode: "system", intent };
         }
 
@@ -2284,20 +2614,33 @@
 
         let reply = "";
         let canExtend = lengthMode === "medium";
+        const band = hardnessBand();
+        const soft = band === "soft" || band === "loose";
+        const hard = band === "hard" || band === "iron";
+        const coldChance = 0.18 + (state.hardness / 100) * 0.4;
 
-        if (NEGATIVE.has(intent) && state.sameIntentCount >= 2 && !state.repeatUsed) {
+        if (state.allowColdExit && NEGATIVE.has(intent) && state.sameIntentCount >= 2 && !state.repeatUsed) {
           state.repeatUsed = true;
           reply = pick(REPEATS);
           canExtend = false;
-        } else if (NEGATIVE.has(intent) && state.warmth <= -2 && state.turn >= 3 && Math.random() < 0.36) {
+        } else if (state.allowColdExit && NEGATIVE.has(intent) && state.warmth <= -2 && state.turn >= 3 && Math.random() < coldChance) {
           reply = pick(COLD_EXITS);
           canExtend = false;
         } else if (lengthMode === "short" || lengthMode === "medium") {
           const topicLine = topicRawLine(intent, raw);
           const rawPool = RAW_SHORT[intent];
+          const softPool = SOFT_SHORT[intent];
+          const hardPool = HARD_SHORT[intent];
+          const softChance = band === "soft" ? 0.5 : band === "loose" ? 0.35 : 0;
+          const hardChance = band === "iron" ? 0.45 : band === "hard" ? 0.14 : 0;
+          const canUseSoft = intent !== "apology" || state.allowApology;
           const rawChance = lengthMode === "short" ? 0.68 : 0.45;
           if (topicLine && Math.random() < 0.80) {
             reply = pick([topicLine], label);
+          } else if (canUseSoft && soft && softPool && Math.random() < softChance) {
+            reply = pick(softPool, label);
+          } else if (hard && hardPool && Math.random() < hardChance) {
+            reply = pick(hardPool, label);
           } else if (rawPool && rawPool.length && Math.random() < rawChance) {
             reply = pick(rawPool, label);
           } else {
@@ -2337,9 +2680,29 @@
           if (extra && !reply.includes(extra)) reply += " " + extra;
         }
 
-        if (canExtend && !hasLead && ["care", "praise", "agreement"].includes(intent) && state.warmth >= 2 && Math.random() < 0.12) {
-          const closer = pick(WARM_CLOSERS);
-          if (closer) reply += "|" + closer;
+        if (canExtend && !hasLead && ["care", "praise", "agreement"].includes(intent) && state.warmth >= 2) {
+          const warmChance = clamp(0.3 - state.hardness / 400, 0.03, 0.3);
+          if (Math.random() < warmChance) {
+            const closer = pick(WARM_CLOSERS);
+            if (closer) reply += "|" + closer;
+          }
+        }
+
+        if (state.allowApology && state.hardness < 85) {
+          const concessionChance = intent === "apology"
+            ? 0.45
+            : clamp(0.28 - state.hardness / 400, 0.06, 0.28);
+          if (Math.random() < concessionChance) {
+            const concession = pick(APOLOGY_LINES);
+            if (concession && !reply.includes(concession)) reply += "|" + concession;
+          }
+        }
+
+        if (state.allowAffirm && ["praise", "agreement", "care", "gratitude"].includes(intent) && state.hardness < 80) {
+          if (Math.random() < 0.35) {
+            const affirmation = pick(AFFIRM_LINES);
+            if (affirmation && !reply.includes(affirmation)) reply += "|" + affirmation;
+          }
         }
 
         return {
@@ -2351,6 +2714,7 @@
       }
 
       const PROMPT_MAP = {
+        crisis: ["你先别一个人扛着", "我可以陪你说会儿", "需要我帮你找谁吗", "现在最难受的是什么"],
         accusation: ["那你具体说说，我哪里有问题", "我不是来吵架的", "你每次都这样转移话题", "先别急着反驳"],
         challenge: ["好，那你拿出具体的事", "你做了什么，说清楚", "别只问我资格", "那我们现在怎么解决"],
         neglect: ["我确实没注意到", "你希望我怎么做", "别总把话憋着", "这件事到此为止吧"],
@@ -2386,6 +2750,8 @@
           return { label: state.warmth >= 1 ? "受用但怀疑" : "表面受用", tone: "warm", level: 3 };
         }
         if (state.essayMode) return { label: "长篇防御", tone: "guard", level: 3 };
+        if (state.hardness >= 85) return { label: "铁嘴", tone: "cold", level: 4 };
+        if (state.hardness <= 25) return { label: "嘴软", tone: "warm", level: 2 };
         if (state.warmth >= 2) return { label: "勉强缓和", tone: "warm", level: 4 };
         if (state.warmth <= -1) return { label: "防御拉满", tone: "guard", level: 2 };
         return { label: "嘴硬", tone: "guard", level: 3 };
@@ -2413,6 +2779,8 @@
       }
 
       function buildPrompts(raw, intent, mode) {
+        if (intent === "crisis") return [...PROMPT_MAP.crisis];
+
         let list = [...(PROMPT_MAP[intent] || PROMPT_MAP.default)];
 
         if (state.essayMode) {
@@ -2428,6 +2796,12 @@
           if (/(为什么|凭什么|怎么)/.test(raw)) list.unshift("别绕，正面回答");
           if (/(小作文|展开|完整|详细)/.test(raw)) list.unshift("先别写长文，说重点");
         }
+
+        if (state.sameIntentCount >= 2) list.unshift("我们是不是又绕回来了");
+        if (state.warmth <= -2) list.unshift("你现在还在生气吗");
+        else if (state.warmth >= 2) list.unshift("你其实没那么讨厌我吧");
+        if (state.hardness >= 85) list.unshift("你是不是又在嘴硬");
+        if (state.hardness <= 25) list.unshift("你能不能别这么冲");
 
         const unique = [...new Set(list.filter(Boolean))];
         for (const fallback of PROMPT_MAP.default) {
@@ -2464,6 +2838,57 @@
         renderMental();
         renderQuickPrompts(lastUserText(), state.lastIntent, state.essayMode ? "long" : "short");
         if (options.save !== false) persist();
+      }
+
+      function hardnessLabel(value) {
+        if (value <= 20) return "嘴软";
+        if (value <= 40) return "松动";
+        if (value <= 60) return "标准";
+        if (value <= 80) return "嘴硬";
+        return "铁嘴";
+      }
+
+      function hardnessBand(value = state.hardness) {
+        if (value <= 20) return "soft";
+        if (value <= 40) return "loose";
+        if (value <= 60) return "standard";
+        if (value <= 80) return "hard";
+        return "iron";
+      }
+
+      function syncTuningUI() {
+        hardnessEl.value = String(state.hardness);
+        hardnessEl.style.setProperty("--p", `${state.hardness}%`);
+        hardnessLabelEl.textContent = hardnessLabel(state.hardness);
+        allowApologyEl.checked = state.allowApology;
+        allowAffirmEl.checked = state.allowAffirm;
+        allowColdEl.checked = state.allowColdExit;
+      }
+
+      function setHardness(value, options = {}) {
+        state.hardness = clamp(Number(value) || 0, 0, 100);
+        syncTuningUI();
+        renderMental();
+        if (options.save !== false) persist();
+      }
+
+      function setTunable(key, enabled, options = {}) {
+        if (key === "allowApology") state.allowApology = Boolean(enabled);
+        if (key === "allowAffirm") state.allowAffirm = Boolean(enabled);
+        if (key === "allowColdExit") state.allowColdExit = Boolean(enabled);
+        syncTuningUI();
+        renderMental();
+        if (options.save !== false) persist();
+      }
+
+      function resetTuning() {
+        state.hardness = 65;
+        state.allowApology = false;
+        state.allowAffirm = false;
+        state.allowColdExit = true;
+        syncTuningUI();
+        renderMental();
+        persist();
       }
 
       function dateKey(ts) {
@@ -2583,7 +3008,12 @@
             lastIntent: state.lastIntent,
             sameIntentCount: state.sameIntentCount,
             turn: state.turn,
+            lastMode: state.lastMode,
             essayMode: state.essayMode,
+            hardness: state.hardness,
+            allowApology: state.allowApology,
+            allowAffirm: state.allowAffirm,
+            allowColdExit: state.allowColdExit,
             savedAt: Date.now()
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -2661,7 +3091,12 @@
           state.lastIntent = typeof saved.lastIntent === "string" ? saved.lastIntent : "";
           state.sameIntentCount = Number.isFinite(saved.sameIntentCount) ? saved.sameIntentCount : 0;
           state.turn = Number.isFinite(saved.turn) ? saved.turn : restored.length;
+          state.lastMode = typeof saved.lastMode === "string" ? saved.lastMode : "short";
           state.essayMode = Boolean(saved.essayMode);
+          state.hardness = clamp(Number.isFinite(saved.hardness) ? saved.hardness : 65, 0, 100);
+          state.allowApology = Boolean(saved.allowApology);
+          state.allowAffirm = Boolean(saved.allowAffirm);
+          state.allowColdExit = saved.allowColdExit !== false;
           return true;
         } catch (error) {
           return false;
@@ -2718,8 +3153,9 @@
 
         if (myEpoch === epoch) {
           setBusy(false);
+          state.lastMode = result.mode || "short";
           renderMental();
-          renderQuickPrompts(text, result.intent || detectIntent(text), result.mode || "short");
+          renderQuickPrompts(text, result.intent || detectIntent(text), state.lastMode);
           persist();
           inputEl.focus();
         }
@@ -2743,9 +3179,15 @@
 
       function clearConversation() {
         epoch += 1;
-        const essayMode = state.essayMode;
+        const preserved = {
+          essayMode: state.essayMode,
+          hardness: state.hardness,
+          allowApology: state.allowApology,
+          allowAffirm: state.allowAffirm,
+          allowColdExit: state.allowColdExit
+        };
         state = makeState();
-        state.essayMode = essayMode;
+        Object.assign(state, preserved);
         try {
           localStorage.removeItem(STORAGE_KEY);
         } catch (error) {
@@ -2758,6 +3200,7 @@
         resetResetButton();
         seedConversation();
         syncEssayUI();
+        syncTuningUI();
         renderMental();
         renderQuickPrompts("", "", "short");
         inputEl.value = "";
@@ -2840,13 +3283,22 @@
 
       essayToggleEl.addEventListener("change", () => setEssayMode(essayToggleEl.checked));
 
+      hardnessEl.addEventListener("input", () => setHardness(hardnessEl.value, { save: false }));
+      hardnessEl.addEventListener("change", () => setHardness(hardnessEl.value));
+      allowApologyEl.addEventListener("change", () => setTunable("allowApology", allowApologyEl.checked));
+      allowAffirmEl.addEventListener("change", () => setTunable("allowAffirm", allowAffirmEl.checked));
+      allowColdEl.addEventListener("change", () => setTunable("allowColdExit", allowColdEl.checked));
+      tuningResetEl.addEventListener("click", resetTuning);
+
       if (restoreConversation()) {
         syncEssayUI();
+        syncTuningUI();
         renderAll();
         renderMental();
-        renderQuickPrompts();
+        renderQuickPrompts(lastUserText(), state.lastIntent, state.lastMode || "short");
       } else {
         syncEssayUI();
+        syncTuningUI();
         seedConversation();
         renderMental();
         renderQuickPrompts("", "", "short");
