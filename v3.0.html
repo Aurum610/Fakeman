@@ -1282,12 +1282,12 @@
         Persona Terminal / 001
       </div>
       <h1 class="display">贾人<span class="period">。</span></h1>
-      <p class="lede">一个从不认错，<br>只是把话说到另一个境界的人。</p>
+      <p class="lede" id="profileLede">一个从不认错，<br>只是把话说到另一个境界的人。</p>
 
       <figure class="quote-card">
         <div class="quote-mark" aria-hidden="true">“</div>
-        <blockquote>你不能理解我的境界，<br>就是这样。</blockquote>
-        <figcaption>语录 001 · 宗师俯视</figcaption>
+        <blockquote id="profileQuote">你不能理解我的境界，<br>就是这样。</blockquote>
+        <figcaption id="profileQuoteSource">语录 001 · 宗师俯视</figcaption>
       </figure>
 
       <div class="meta-row" aria-label="角色信息">
@@ -1412,7 +1412,7 @@
       </button>
       <div class="kicker">About the persona</div>
       <h3 id="sheetTitle">关于这个角色</h3>
-      <p>贾人由 4,325 条逐条聊天记录蒸馏而成，其中贾人本人 1,160 条，百字以上长文 42 条；v2.5 并入“文件传输助手_7f7d698d.txt”的 952 条记录，v3.0 再加入六段指定长文。窗口内置离线规则引擎：默认反应是嘴硬、反问和转移评价框架，认错频率很低，也不会轻易肯定对方；短句优先取原始语料，接不上时沿用原句式，开场不寒暄。左侧“真—贾”滑杆控制后续回答的贾度：越低越短、越直说，越高越爱写长篇和谈境界；贾度只影响拖动之后的回答。下方的贾人/对方境界条由前面的对话累积评分，贾度只是相关先验，不是一一对应。回复长度、短句来源和长文结构都随贾度变化，不调用网络模型，也不需要 API Key。</p>
+      <p>贾人由 4,325 条逐条聊天记录蒸馏而成，其中贾人本人 1,160 条，百字以上长文 42 条；v2.5 并入“文件传输助手_7f7d698d.txt”的 952 条记录，v3.0 再加入六段指定长文。窗口内置离线规则引擎：默认反应是嘴硬、反问和转移评价框架，认错频率很低，也不会轻易肯定对方；高贾度短句优先取原始语料，开场不寒暄；低贾度用日常说法，清空后也可用普通开场，不搬用贾人语录。左侧“真—贾”滑杆控制后续回答的贾度：越低越像正常人，话更短、更直说，也会在该认错时认错；越高越爱长篇、反问和谈境界，认错越少。贾度只影响拖动之后的回答。下方的贾人/对方境界条由前面的对话累积评分，贾度只是相关先验，不是一一对应。回复长度、短句来源和长文结构都随贾度变化，不调用网络模型，也不需要 API Key。</p>
       <p>它保留角色的傲慢、委屈、道德审判和阴阳怪气，也保留那点不肯承认的、想被看见的软肋。所有台词只针对虚构情境，不针对任何现实个人。</p>
       <div class="formula">短答：接住对方 ＋ “但是 / 只是 / 反正” ＋ 一句定性 ＋ “大家心里清楚 / 就到这儿吧” ＋ 0–1 个表情<br><br>小作文：定框 ＋ 背景 ＋ 两三项事实 ＋ 反问或可选让步 ＋ 价值边界 ＋ 条件式收束</div>
       <p class="fine">人格规范见 SKILL.md。本页是角色模拟，不是真人聊天；如你正处于现实困境，请优先联系可信任的人或当地援助渠道。</p>
@@ -1833,6 +1833,84 @@
         default: ["说具体一点。", "我在听。", "然后呢？"]
       };
 
+      // v3.0：贾度为 0 附近使用正常人的说法，不搬用贾人语录，也不强行反问或升格。
+      const NORMAL_SHORT = {
+        greeting: ["嗯，在。", "你好，什么事？", "在的，你说。", "怎么了？", "我在，你说吧。", "早上好，有事吗？", "嗨，找我？"],
+        identity: ["我就是贾人。", "怎么突然问这个？", "普通人，没什么特别的。", "名字不重要吧。"],
+        bio: ["普通家庭，没什么好说的。", "问这个干什么？", "就是普通人，过着普通日子。", "这些不重要，先说你的。"],
+        care: ["我还行，你呢？", "最近有点忙，但还好。", "怎么突然问这个？", "没事，你说你的事。"],
+        invite: ["看时间吧，有空就去。", "再说，我最近不太想出门。", "行，到时候说。", "你们先去，我看看安排。"],
+        work: ["最近事情多，你呢？", "还在做，慢慢来吧。", "具体哪件事？", "有点忙，不过还行。"],
+        request: ["你说，我看看能不能帮。", "可以，具体要做什么？", "先把情况说清楚。", "我尽量，但别急着定。"],
+        withdraw: ["行，那先这样。", "好，回头再说。", "你先忙。", "嗯，改天聊。"],
+        dismiss: ["你要是不想说，就算了。", "行，你决定。", "那我先不问了。", "好，随你。"],
+        rejection: ["好，我知道了。", "你这么说，我有点难受。", "行，我尊重你的想法。", "没事，我缓缓。"],
+        neglect: ["我听到了。", "这事确实让我有点不舒服。", "我们回头再说吧。", "我知道了，先这样。"],
+        insult: ["没必要这么说话。", "你可以说事，别针对人。", "这话有点过了。", "先冷静一下吧。"],
+        accusation: [
+          "你说的是哪件事？",
+          "这个说法我不太认同，但我先听你说。",
+          "我可能有问题，但不想被一概而论。",
+          "先别下结论，我们把事情说清楚。",
+          "你可以说得具体一点。",
+          "我不觉得全是我的问题，但你说的这部分我可以听。",
+          "你先给我一个具体例子。",
+          "这件事我可能有责任，但不想被一句话概括。",
+          "我们可以一件一件说。",
+          "你这么说，我得先问清楚。",
+          "我可以解释，但不想吵架。"
+        ],
+        challenge: ["你可以不信，但我确实做了。", "具体哪件事让你这么想？", "我不想争，先把事实说清楚。", "你这么说，我有点意外。"],
+        feeling: ["我理解。", "这事换谁都不舒服。", "你说的我听到了。", "我也有点难受，但不想多说。"],
+        why: ["你具体指哪件事？", "我当时的想法不是这样。", "可能我表达得不好。", "你先说说你的看法。"],
+        question: ["我想想。", "你问这个，是担心什么？", "我也没有标准答案。", "让我先理一理。"],
+        agreement: ["嗯，这点我同意。", "可以，就这么办。", "我理解你的意思。", "行，我没意见。"],
+        praise: ["谢谢，不过没那么夸张。", "你这么说我挺高兴的。", "我只是做了该做的。", "不用这么夸。"],
+        apology: ["没事，我也有点急。", "我接受你的道歉，刚才我说话也冲。", "说开就好。", "谢谢你愿意说这些。"],
+        farewell: ["行，回头聊。", "好，晚安。", "你先忙。", "嗯，改天见。"],
+        gratitude: ["不用谢。", "小事，别客气。", "应该的。", "嗯，我知道了。"],
+        meta: ["我就是个普通人。", "别想太多。", "你要这么理解也行。", "我没在演。"],
+        smalltalk: ["还行，最近有点忙。", "就那样，你呢？", "没什么特别的。", "天气不错。"],
+        default: ["你说具体一点。", "我在听。", "然后呢？", "我理解你的意思。", "你继续说。", "我听着，你慢慢说。"]
+      };
+
+      // v3.0：低中贾度可用的温和语料，保留普通说话方式，不搬用“境界/寒心”等标志句。
+      const MILD_SHORT = {
+        greeting: ["嗯，你说。", "什么事？"],
+        care: ["我还行。", "有些事确实挺无奈。"],
+        work: ["事情做了一些，也有没做好的地方。", "具体哪件事？"],
+        request: ["可以，但先把边界说清楚。", "你说具体一点。"],
+        accusation: [
+          "你可以说我方式有问题，但别把前面的付出一起抹掉。",
+          "我可能没做好，但不想被一概而论。",
+          "先别急着给我定性。"
+        ],
+        challenge: ["你拿出具体的事，我们再谈。", "我不想只凭一句话被判断。"],
+        feeling: ["这是很自然但又很无奈的事情。", "我不是没感觉，只是不想多说。"],
+        why: ["可能我表达得不好。", "你先说说你的看法。"],
+        agreement: ["我认可，但我不完全认可。", "各退一步，才是可能的好结果。"],
+        apology: ["我听到了。", "这件事我也有没处理好的地方。"],
+        default: ["各退一步，才是可能的好结果。", "先把事情说清楚。", "我不是针对你。"]
+      };
+
+      const APOLOGY_REPLY = {
+        apology: [
+          "没事，我也有点急。",
+          "我接受你的道歉，刚才我说话也冲。",
+          "说开就好，不用一直放在心上。",
+          "谢谢你愿意说这些。"
+        ],
+        accusation: [
+          "这部分我确实没做好，抱歉。",
+          "如果我刚才说重了，我道歉。",
+          "我先想想，可能是我处理得不对。"
+        ],
+        feeling: [
+          "让你不舒服了，抱歉。",
+          "我可能没顾及你的感受。"
+        ]
+      };
+
       const SOFT_SHORT = {
         accusation: [
           "你可以说我方式有问题，但别把前面的付出一起抹掉。",
@@ -2071,7 +2149,7 @@
         general: [
           [
             "我把事情说简单一点。",
-            "这件事我有我的判断，也有没做好的地方。你们可以不认同，但先把具体问题说清楚。",
+            "这件事我确实有没处理好的地方，也不想把所有责任都推给别人。你们可以不认同，但先把具体问题说清楚。",
             "能改的改，不能改的就说清楚，不用绕。"
           ]
         ],
@@ -2418,6 +2496,15 @@
   "有个事。|你那边现在方便吗。"
 ];
 
+      // v3.0：贾度很低时，开场也不使用贾人的标志性语录。
+      const NORMAL_OPENERS = [
+        "在，怎么了？",
+        "有个事想跟你说。",
+        "你那边现在方便吗？",
+        "最近怎么样？",
+        "我想跟你聊个事。"
+      ];
+
       const GENERIC_MEDIUM_TAILS = [
         "我不是要谁欠我，我只是想把话说完整。",
         "很多事不是一句两句能说清的。",
@@ -2490,6 +2577,9 @@
       const presenceEl = document.getElementById("presence");
       const mentalValueEl = document.getElementById("mentalValue");
       const mentalMeterEl = document.getElementById("mentalMeter");
+      const profileLedeEl = document.getElementById("profileLede");
+      const profileQuoteEl = document.getElementById("profileQuote");
+      const profileQuoteSourceEl = document.getElementById("profileQuoteSource");
       const jiaDegreeEl = document.getElementById("jiaDegree");
       const jiaLabelEl = document.getElementById("jiaLabel");
       const jiaCaptionEl = document.getElementById("jiaCaption");
@@ -2520,6 +2610,7 @@
         repeatUsed: false,
         turn: 0,
         recent: [],
+        lineUses: {},
         lastOpener: "",
         lastMode: "",
         jiaDegree: 65,
@@ -2598,8 +2689,11 @@
 
         if (!filled.length) return "";
 
+        // 先避开本轮对话最近用过的句子；都用过时，优先选累计使用次数最少的。
         const fresh = filled.filter((line) => !state.recent.includes(line));
-        let pool = fresh.length ? fresh : filled;
+        let candidates = fresh.length ? fresh : filled;
+        const leastUsed = Math.min(...candidates.map((line) => state.lineUses[line] || 0));
+        let pool = candidates.filter((line) => (state.lineUses[line] || 0) === leastUsed);
 
         if (state.lastOpener && pool.length > 1) {
           const alternate = pool.filter((line) => line.slice(0, 2) !== state.lastOpener);
@@ -2608,7 +2702,8 @@
 
         const chosen = pool[Math.floor(Math.random() * pool.length)];
         state.recent.push(chosen);
-        if (state.recent.length > 10) state.recent.shift();
+        if (state.recent.length > 40) state.recent.shift();
+        state.lineUses[chosen] = (state.lineUses[chosen] || 0) + 1;
         state.lastOpener = chosen.slice(0, 2);
         return chosen;
       }
@@ -2633,7 +2728,12 @@
 
       function makeLongform(intent, label) {
         const key = LONG_MAP[intent] || intent;
-        if (state.jiaDegree <= 35 && ZHEN_LONG[key] && Math.random() < 0.65) {
+        if (state.jiaDegree <= 35) {
+          const plainSource = ZHEN_LONG[key] || ZHEN_LONG.general;
+          const plainPool = plainSource.map((paragraphs) => paragraphs.join("\n\n"));
+          return pick(plainPool, label);
+        }
+        if (state.jiaDegree < 65 && ZHEN_LONG[key] && Math.random() < 0.5) {
           const plainPool = ZHEN_LONG[key].map((paragraphs) => paragraphs.join("\n\n"));
           return pick(plainPool, label);
         }
@@ -2684,6 +2784,33 @@
         return "short";
       }
 
+      function apologyChance(intent) {
+        const jia = state.jiaDegree / 100;
+        if (intent === "apology") return clamp(0.72 * Math.pow(1 - jia, 2), 0, 0.72);
+        if (intent === "accusation") return clamp(0.18 * Math.pow(1 - jia, 3), 0, 0.18);
+        if (intent === "feeling") return clamp(0.12 * Math.pow(1 - jia, 2), 0, 0.12);
+        return 0;
+      }
+
+      function shortReply(intent, label) {
+        const jia = state.jiaDegree / 100;
+        const normal = NORMAL_SHORT[intent] || NORMAL_SHORT.default;
+        const mild = MILD_SHORT[intent] || normal;
+        const raw = RAW_SHORT[intent];
+
+        if (jia <= 0.2) return pick(normal, label);
+        if (jia < 0.4) return Math.random() < 0.55 ? pick(normal, label) : pick(mild, label);
+        if (jia < 0.65) {
+          const roll = Math.random();
+          if (roll < 0.15) return pick(normal, label);
+          if (roll < 0.42) return pick(mild, label);
+          if (raw && raw.length) return pick(raw, label);
+          return pick(normal, label);
+        }
+        if (raw && raw.length) return pick(raw, label);
+        return pick(RESPONSES[intent] || RESPONSES.default, label);
+      }
+
       function respond(raw) {
         const intent = detectIntent(raw);
 
@@ -2707,37 +2834,36 @@
         }
 
         let reply = "";
-        let canExtend = lengthMode === "medium";
+        let canExtend = lengthMode === "medium" && state.jiaDegree >= 30;
         const jia = state.jiaDegree / 100;
-        const coldChance = 0.16 + jia * 0.34;
+        const coldChance = 0.04 + jia * 0.46;
 
-        if (NEGATIVE.has(intent) && state.sameIntentCount >= 2 && !state.repeatUsed) {
+        if (Math.random() < apologyChance(intent)) {
+          reply = pick(APOLOGY_REPLY[intent] || APOLOGY_REPLY.accusation);
+          canExtend = false;
+        } else if (jia >= 0.25 && NEGATIVE.has(intent) && state.sameIntentCount >= 2 && !state.repeatUsed) {
           state.repeatUsed = true;
           reply = pick(REPEATS);
           canExtend = false;
-        } else if (NEGATIVE.has(intent) && state.warmth <= -2 && state.turn >= 3 && Math.random() < coldChance) {
+        } else if (jia >= 0.25 && NEGATIVE.has(intent) && state.warmth <= -2 && state.turn >= 3 && Math.random() < coldChance) {
           reply = pick(COLD_EXITS);
           canExtend = false;
         } else if (lengthMode === "short" || lengthMode === "medium") {
           const topicLine = topicRawLine(intent, raw);
-          const rawPool = RAW_SHORT[intent];
-          const zhenPool = ZHEN_SHORT[intent];
-          const zhenChance = jia < 0.35 ? clamp(0.82 - jia * 1.8, 0.12, 0.82) : 0;
-          const rawChance = lengthMode === "short" ? 0.68 : 0.45;
-          if (topicLine && jia >= 0.25 && Math.random() < 0.80) {
+          if (topicLine && jia >= 0.45 && !state.recent.includes(topicLine) && Math.random() < 0.80) {
             reply = pick([topicLine], label);
-          } else if (zhenPool && Math.random() < zhenChance) {
-            reply = pick(zhenPool, label);
-          } else if (rawPool && rawPool.length && Math.random() < rawChance) {
-            reply = pick(rawPool, label);
           } else {
-            reply = pick(RESPONSES[intent] || RESPONSES.default, label);
+            reply = shortReply(intent, label);
           }
         } else {
           reply = pick(RESPONSES[intent] || RESPONSES.default, label);
         }
 
-        if (!reply) reply = pick(RESPONSES.default);
+        if (!reply) {
+          reply = jia <= 0.4
+            ? pick(NORMAL_SHORT[intent] || NORMAL_SHORT.default)
+            : pick(RESPONSES.default);
+        }
 
         let hasLead = false;
         if (canExtend && ["default", "why", "feeling"].includes(intent) && Math.random() < 0.46) {
@@ -2820,7 +2946,7 @@
           return { label: state.warmth >= 1 ? "受用但怀疑" : "表面受用", tone: "warm", level: 3 };
         }
         if (state.jiaDegree >= 85) return { label: "境界拉满", tone: "cold", level: 5 };
-        if (state.jiaDegree <= 20) return { label: "说人话", tone: "warm", level: 1 };
+        if (state.jiaDegree <= 30) return { label: "说人话", tone: "warm", level: 1 };
         if (state.jiaDegree >= 55) return { label: "长篇防御", tone: "guard", level: 3 };
         if (state.warmth >= 2) return { label: "勉强缓和", tone: "warm", level: 4 };
         if (state.warmth <= -1) return { label: "防御拉满", tone: "guard", level: 2 };
@@ -2855,7 +2981,7 @@
 
         if (state.jiaDegree >= 85) {
           list.unshift("先别写小作文，说重点", "这段太长了，挑重点");
-        } else if (state.jiaDegree <= 20) {
+        } else if (state.jiaDegree <= 30) {
           list.unshift("你能不能展开说说");
         } else if (mode === "long") {
           list.unshift("这段太长了，说重点");
@@ -2873,7 +2999,7 @@
         if (state.warmth <= -2) list.unshift("你现在还在生气吗");
         else if (state.warmth >= 2) list.unshift("你其实没那么讨厌我吧");
         if (state.jiaDegree >= 85) list.unshift("你现在到底是什么境界");
-        if (state.jiaDegree <= 20) list.unshift("你能不能别这么短");
+        if (state.jiaDegree <= 30) list.unshift("你能不能别这么短");
 
         const unique = [...new Set(list.filter(Boolean))];
         for (const fallback of PROMPT_MAP.default) {
@@ -2910,13 +3036,22 @@
         const label = jiaLabel(state.jiaDegree);
         jiaLabelEl.textContent = `${label} ${state.jiaDegree}`;
         jiaCaptionEl.textContent = state.jiaDegree >= 80
-          ? "很贾：更爱长篇、境界和背景分析；只影响拖动之后的回答。"
-          : state.jiaDegree <= 20
-            ? "偏真：更短、更直说；只影响拖动之后的回答。"
-            : "贾度越高，越爱把话写成长篇；只影响拖动之后的回答。";
-        inputEl.placeholder = state.jiaDegree <= 20
+          ? "很贾：更爱长篇、反问和境界分析，认错更少；只影响拖动之后的回答。"
+          : state.jiaDegree <= 30
+            ? "偏真：像正常人一样说话，短、直说，也会认错；只影响拖动之后的回答。"
+            : "贾度越高，越爱长篇、反问和境界；越低越像正常人。只影响拖动之后的回答。";
+        inputEl.placeholder = state.jiaDegree <= 30
           ? "说点什么，看看他这次说不说人话……"
           : "说点什么，看看他这回写多长……";
+        if (state.jiaDegree <= 30) {
+          profileLedeEl.innerHTML = "一个也会把话说开，<br>不总把话绕到境界里的人。";
+          profileQuoteEl.innerHTML = "先把事情说清楚，<br>不用绕。";
+          profileQuoteSourceEl.textContent = "语录 000 · 真";
+        } else {
+          profileLedeEl.innerHTML = "一个从不认错，<br>只是把话说到另一个境界的人。";
+          profileQuoteEl.innerHTML = "你不能理解我的境界，<br>就是这样。";
+          profileQuoteSourceEl.textContent = "语录 001 · 宗师俯视";
+        }
       }
 
       function setJiaDegree(value, options = {}) {
@@ -3091,6 +3226,8 @@
             lastIntent: state.lastIntent,
             sameIntentCount: state.sameIntentCount,
             turn: state.turn,
+            recent: state.recent.slice(-40),
+            lineUses: state.lineUses,
             lastMode: state.lastMode,
             jiaDegree: state.jiaDegree,
             realmJia: state.realmJia,
@@ -3127,7 +3264,7 @@
       }
 
       function seedConversation() {
-        const line = pick(OPENERS);
+        const line = pick(state.jiaDegree <= 30 ? NORMAL_OPENERS : OPENERS);
 
         line.split("|").forEach((part) => {
           if (part.trim()) appendMessage("jia", part.trim(), { save: false, smooth: false });
@@ -3172,6 +3309,12 @@
           state.lastIntent = typeof saved.lastIntent === "string" ? saved.lastIntent : "";
           state.sameIntentCount = Number.isFinite(saved.sameIntentCount) ? saved.sameIntentCount : 0;
           state.turn = Number.isFinite(saved.turn) ? saved.turn : restored.length;
+          state.recent = Array.isArray(saved.recent)
+            ? saved.recent.filter((line) => typeof line === "string").slice(-40)
+            : [];
+          state.lineUses = saved.lineUses && typeof saved.lineUses === "object"
+            ? Object.fromEntries(Object.entries(saved.lineUses).filter(([, count]) => Number.isFinite(count)).slice(-240))
+            : {};
           state.lastMode = typeof saved.lastMode === "string" ? saved.lastMode : "short";
           state.jiaDegree = clamp(Number.isFinite(saved.jiaDegree) ? saved.jiaDegree : 65, 0, 100);
           state.realmJia = clamp(Number.isFinite(saved.realmJia) ? saved.realmJia : 55, 0, 100);
